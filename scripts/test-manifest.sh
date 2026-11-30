@@ -107,6 +107,15 @@ for slot in mesh-guide mesh-guide-test-strip; do
     fi
 done
 
+# generate-stl.sh fills values read from the CAD into the group copy ({slot_width}). One
+# it failed to fill would reach the page as a literal placeholder.
+unfilled=$(jq -r '[.groups[] | select(.description | test("\\{[a-z_]+\\}")) | .id] | join(" ")' "$MANIFEST")
+if [ -z "$unfilled" ]; then
+    pass "group descriptions carry no unfilled {placeholder}"
+else
+    fail "group description(s) with an unfilled {placeholder}: $unfilled"
+fi
+
 # ---------------------------------------------------------------------------
 # 2. Completeness over the axis cross-product
 # ---------------------------------------------------------------------------

@@ -5246,7 +5246,7 @@
     {
       "id": "tools",
       "name": "Tools",
-      "description": "For cutting the dust filter fabric from a sheet. Print the Pen Test Strip first and find the slot your pen runs in without play; the guide is built for 1.5mm (mesh_guide_slot_width in cad/config.scad). Lay the guide on the mesh, draw around the slot, cut down the middle of the line.",
+      "description": "For cutting the dust filter fabric from a sheet. Print the Pen Test Strip first and find the slot your pen runs in without play; the guide is built for 2mm (mesh_guide_slot_width in cad/config.scad). Lay the guide on the mesh, draw around the slot, cut down the middle of the line.",
       "parts": [
         {
           "id": "mesh-guide",

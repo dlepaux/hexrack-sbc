@@ -594,8 +594,23 @@ if [ "$GENERATE_MANIFEST" = true ]; then
         "description": "Alternative Back Bottom and Back Face halves for cases that do not receive a neighbour on all three downward faces. Print the two with the SAME dovetail code — a Back Face that does not carry a groove through seals it shut on the Back Bottom." },
       { "id": "tools",
         "name": "Tools",
-        "description": "For cutting the dust filter fabric from a sheet. Print the Pen Test Strip first and find the slot your pen runs in without play; the guide is built for 1.5mm (mesh_guide_slot_width in cad/config.scad). Lay the guide on the mesh, draw around the slot, cut down the middle of the line." }
+        "description": "For cutting the dust filter fabric from a sheet. Print the Pen Test Strip first and find the slot your pen runs in without play; the guide is built for {slot_width}mm (mesh_guide_slot_width in cad/config.scad). Lay the guide on the mesh, draw around the slot, cut down the middle of the line." }
     ]'
+
+    # The guide's slot width, READ FROM THE CAD like the layout below: this text said 1.5mm
+    # as a literal and would have gone on saying it once the slot was widened (HR-22). The
+    # probe sits in-tree for the snap reason given at read_layout().
+    probe="./.test-work.slot.scad"; echoed="./.test-work.slot.echo"
+    printf 'include <cad/config.scad>\necho(str("SLOT_WIDTH=", mesh_guide_slot_width));\n' > "$probe"
+    "$OPENSCAD" -o "$echoed" --export-format=echo "$probe" > /dev/null 2>&1
+    SLOT_WIDTH=$(sed -n 's/.*"SLOT_WIDTH=\([0-9.]*\)".*/\1/p' "$echoed" | head -1)
+    rm -f "$probe" "$echoed"
+    if [ -z "$SLOT_WIDTH" ]; then
+        echo "❌ Error: could not read mesh_guide_slot_width from cad/config.scad"
+        exit 1
+    fi
+    GROUPS_META=$(printf '%s' "$GROUPS_META" | jq -c --arg w "$SLOT_WIDTH" \
+        'map(.description |= gsub("\\{slot_width\\}"; $w))')
 
     # ------------------------------------------------------------------------
     # Axis declaration.

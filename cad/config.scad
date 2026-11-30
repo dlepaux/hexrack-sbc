@@ -386,7 +386,8 @@ dust_voronoi_round = 4;  // corner radius of each cell, mm
 // One hexagon, 148 x 131mm: a short print that fits any bed printing the case.
 // A three-cell plate sharing its inner edges was built and dropped as overkill (HR-22).
 mesh_guide_clearance  = 0.5;      // per flat, between the line and the pocket wall, mm
-mesh_guide_slot_width = 1.5;      // the pen's tip; pick it with the test strip
+mesh_guide_slot_width = 2.0;      // the pen's tip; pick it with the test strip. 1.5 was too
+                                  // narrow for David's pen on the first print (HR-22)
 mesh_guide_thickness  = 3;
 mesh_guide_chamfer    = 1;        // 45-degree lead-in at the top of the slot
 mesh_guide_margin     = 10;       // frame left outside the outermost line
