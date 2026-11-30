@@ -255,7 +255,11 @@ export function STLViewer({ url, className = '', autoRotate = true, onClick }: S
               }}
               frameloop="always"
             >
-              <PerspectiveCamera makeDefault position={[0, 0, 4]} />
+              {/* Three-quarter view, about 30 degrees up. Straight ahead showed only the
+                  front of a part, which suits the upright case sections but turns a part
+                  printed lying flat (the mesh cutting guide, the foot pads) into a 3mm
+                  sliver -- and auto-rotate spins it about that same vertical axis. */}
+              <PerspectiveCamera makeDefault position={[0, 2, 3.5]} />
               <ambientLight intensity={0.4} />
               <directionalLight position={[10, 10, 5]} intensity={1} />
               <directionalLight position={[-10, -10, -5]} intensity={0.3} />
