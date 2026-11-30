@@ -36,12 +36,13 @@ export type PartSlot =
 
 /**
  * Printed tools, not case parts: the fabric cutting guide and the pen test strip it is
- * sized with (cad/mesh-guide.scad). Gallery only. The resolver asks for case slots by
+ * sized with (cad/mesh-guide.scad), and the grid that holds the fabric flat while it is
+ * glued (cad/glue-support.scad). Gallery only. The resolver asks for case slots by
  * name, so a tool can never land in a unit's parts list, its zip or its preview; adding
  * them needed no schema bump, because a page that predates them shows them in the
  * gallery and resolves exactly as before.
  */
-export type ToolSlot = 'mesh-guide' | 'mesh-guide-test-strip';
+export type ToolSlot = 'mesh-guide' | 'mesh-guide-test-strip' | 'glue-support';
 
 /** The gallery group generate-stl.sh files the tools under. */
 export const TOOLS_GROUP_ID = 'tools';

@@ -105,11 +105,9 @@ module sectionDust(depth=4 - OVERLAP) {
 
   // The window's 45-degree chamfer, on the front face. See dust_chamfer_max in config.scad
   // for why it stops where it does: the band is shared with the label.
-  glue_depth = 0.32;
-  band       = 2 * dust_window_inset - wall_thickness;   // between the ring's two hexagons, at the flats
-  window_p2p = size - 4 * dust_window_inset / cos(30);   // the window honeycomb_box_inner_twice() cuts
-  chamfer    = max(0, min(dust_chamfer_max, depth - glue_depth,
-                          band - dust_label_size - 2 * dust_label_margin));
+  glue_depth = dust_glue_depth;
+  window_p2p = dust_window_p2p();   // the window honeycomb_box_inner_twice() cuts
+  chamfer    = dust_window_chamfer(depth);
 
   // The label is subtracted from the finished ring rather than from the outer profile
   // alone, so it cannot be re-filled by anything unioned on afterwards.

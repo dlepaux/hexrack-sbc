@@ -57,9 +57,18 @@ dust_filter_depth = 4 - OVERLAP;   // sectionDust()'s default depth
 // (cad/mesh-guide.scad) reads it from here rather than from a second copy of the number.
 dust_window_inset = 6.8;
 dust_glue_inset   = dust_window_inset - 2;
+dust_glue_depth   = 0.32;          // the pocket's depth into the ring's back face
 
 // Point-to-point diameter of the glue pocket, i.e. the largest fabric hexagon that fits.
 function dust_pocket_p2p() = (body_width - tolerance) - 4 * dust_glue_inset / cos(30);
+// ... and of the window, at its narrowest: the back, behind the front face's chamfer.
+function dust_window_p2p() = (body_width - tolerance) - 4 * dust_window_inset / cos(30);
+// The window's 45-degree chamfer on the front face, for a ring `depth` deep. It stops at
+// dust_chamfer_max, at the glue pocket, and where it would eat into the label's flat
+// (see dust_chamfer_max below): the band between the ring's two hexagons is shared.
+function dust_window_chamfer(depth = dust_filter_depth) =
+  max(0, min(dust_chamfer_max, depth - dust_glue_depth,
+             2 * dust_window_inset - wall_thickness - dust_label_size - 2 * dust_label_margin));
 
 // The dust filter's retaining ribs and the face's receiving grooves are ONE joint seen
 // from two parts, so the plane they meet on is defined here and read by both. It is
@@ -401,6 +410,30 @@ mesh_guide_spoke      = 8;        // width of the three spokes from the pad to t
 
 // The pen test strip: one straight slot per width, each engraved with its width.
 mesh_guide_test_widths = [1.0, 1.5, 2.0, 2.5];
+
+// ============================================================================
+// GLUE SUPPORT (cad/glue-support.scad)
+// ============================================================================
+// A grid that holds a heavy mesh flat across the dust ring's window while the glue sets
+// (HR-25). The ring lies front face down on the table, the grid stands inside its window,
+// and the mesh lies on the glue ledge and the grid's top. Not a case part.
+//
+// The grid stops glue_support_gap short of the window on every flat, so glue squeezed
+// through the mesh at the ledge has nothing of the grid to bond to.
+glue_support_gap   = 3;     // per flat, between the grid and the window wall, mm
+// The grid's top sits just BELOW the glue pocket's floor, never above it: a grid even a
+// layer too tall lifts the mesh off the glue at the edge, one a little low only lets it
+// sag a fraction of a mm. So the height is whole layers, at least the drop under the floor.
+glue_support_drop  = 0.1;
+glue_support_layer = 0.2;   // the print's layer height
+glue_support_rim   = 3;     // solid edge, so the mesh is carried right up to the gap
+glue_support_rib   = 1.6;   // grid rib width: four 0.4mm lines
+glue_support_pitch = 20;    // triangle grid spacing, rib to rib
+// A sloped lip round the foot fits the window's front chamfer, so the grid sits centred in
+// the ring instead of wandering inside the gap. It touches the ring only there, at the front
+// face, well below the glue. Its height must stay under the chamfer's (2mm at defaults).
+glue_support_lip_height    = 1.5;
+glue_support_lip_clearance = 0.2;   // per flat, between the lip's slope and the chamfer
 
 // ============================================================================
 // SBC MOUNTING SUPPORTS

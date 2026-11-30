@@ -428,15 +428,16 @@ export function Configurator({ manifest, baseUrl, onOpenTools }: ConfiguratorPro
               }))}
               onChange={setDust}
             />
-            {/* The cutting guide is the one printed part about the filter that no rack needs,
-                so it lives in the gallery; this is the way to it from where the filter is chosen. */}
+            {/* The cutting guide and the glue support are printed for the filter but belong to
+                no rack, so they live in the gallery; this is the way to them from where the
+                filter is chosen. */}
             {onOpenTools && (
               <button
                 type="button"
                 onClick={onOpenTools}
                 className="-mt-2 text-xs text-zinc-400 underline decoration-zinc-600 underline-offset-2 transition hover:text-amber-400 sm:ml-[calc(7rem+0.75rem)]"
               >
-                Cutting the fabric from a sheet? Print the cutting guide
+                Cutting and gluing the fabric? Print the tools
               </button>
             )}
             <Segmented

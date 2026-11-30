@@ -13,6 +13,7 @@ Modular 3D-printable honeycomb rack for cooling and mounting SBCs with a 92mm No
 cad/                   OpenSCAD parametric design
   config.scad            Master configuration
   mesh-guide.scad        Fabric cutting guide (a tool, not a case part)
+  glue-support.scad      Grid holding the fabric flat while it is glued (a tool)
   body.scad              Main entry point
   sections/body/         Body modules (face, fan, back, feet)
   components/            Reusable parts (rails, snap-fits, dovetails)
@@ -40,6 +41,7 @@ npm run dev             # Dev server
 ./scripts/test-feet-fit.sh         # Feet reach the floor and slide onto the bottom groove, every style (requires OpenSCAD)
 ./scripts/test-back-brackets.sh    # back-top and back-bottom rear brackets end flush at back_depth (requires OpenSCAD)
 ./scripts/test-mesh-guide.sh       # Fabric cutting guide: line fits the measured glue pocket, one body, bridges hold the island (requires OpenSCAD)
+./scripts/test-glue-support.sh     # Glue support: clear of the glue on every flat, top under the pocket floor, lip fits the chamfer (requires OpenSCAD)
 ```
 
 ## CI/CD (GitHub Actions)

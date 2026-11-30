@@ -15,6 +15,7 @@ A stackable, parametric enclosure system designed in OpenSCAD. Each unit houses 
 cad/                   OpenSCAD parametric design
   config.scad            Master configuration (dimensions, presets, tolerances)
   mesh-guide.scad        Fabric cutting guide (a tool, not a case part)
+  glue-support.scad      Grid holding the fabric flat while it is glued (a tool)
   body.scad              Main entry point for rendering
   sections/body/         Body modules (face, fan, back, feet)
   components/            Reusable parts (rails, snap-fits, dovetails)
@@ -119,6 +120,21 @@ line is the pocket less 0.5mm on every flat, computed from the same numbers as t
    one side of the slot over a line already drawn, so neighbouring pieces share it.
 4. Cut down the middle of the line. The small gap at each corner is where the plate's
    bridges hold the inner islands; join the sides there with the scissors.
+
+### Gluing the filter fabric
+
+A heavy mesh sags into the window while the glue sets, and comes out domed. The glue
+support (under Tools too, or `cad/glue-support.scad`) is a triangle grid that carries the
+mesh flat across the whole opening without touching the glue.
+
+1. Stand the support on the table, lip down, and drop the dust filter over it, front face
+   down: the lip sits in the window's front chamfer and centres the ring.
+2. Glue the ledge and lay the mesh. The grid stands 3mm off the window on every flat
+   (`glue_support_gap`) and its top a whole layer under the ledge, so the mesh lies flat
+   on it and the glue never reaches it.
+3. Once dry, lift the ring off.
+
+Open the file with `glue_support_part = "assembly"` or `"section"` to see the gap.
 
 ## CI/CD
 

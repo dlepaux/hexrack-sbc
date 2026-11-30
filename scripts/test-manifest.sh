@@ -86,7 +86,7 @@ unpriced=$(jq -r '[.axes.board.values[] as $b | .hardware[] | select(has("perBoa
 # typo in generate-stl.sh would publish a case part the configurator can never download.
 unknown=$(jq -r '[.parts[].part] | unique
                  - ["dust","face","fan","feet","feet-pad","back-top","back-bottom","back-face",
-                    "mesh-guide","mesh-guide-test-strip"] | join(" ")' "$MANIFEST")
+                    "mesh-guide","mesh-guide-test-strip","glue-support"] | join(" ")' "$MANIFEST")
 [ -z "$unknown" ] || fail "part slot(s) the website does not know: $unknown"
 
 [ "$FAILURES" -eq 0 ] && pass "shape"
@@ -94,9 +94,9 @@ unknown=$(jq -r '[.parts[].part] | unique
 # ---------------------------------------------------------------------------
 # 1b. Tools
 # ---------------------------------------------------------------------------
-# The fabric cutting guide and its pen test strip: each built once, and listed in the
-# gallery's Tools group, never among a case's parts.
-for slot in mesh-guide mesh-guide-test-strip; do
+# The fabric cutting guide, its pen test strip and the glue support: each built once, and
+# listed in the gallery's Tools group, never among a case's parts.
+for slot in mesh-guide mesh-guide-test-strip glue-support; do
     n=$(jq -r --arg s "$slot" '[.parts[] | select(.part == $s)] | length' "$MANIFEST")
     groups=$(jq -r --arg s "$slot" \
              '[.groups[] | select(any(.parts[]; .part == $s)) | .id] | join(",")' "$MANIFEST")

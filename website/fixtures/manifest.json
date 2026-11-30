@@ -2719,6 +2719,15 @@
       "options": {},
       "bytes": 59484,
       "triangles": 1188
+    },
+    {
+      "id": "glue-support",
+      "part": "glue-support",
+      "name": "Glue Support",
+      "file": "tool-glue-support.stl",
+      "options": {},
+      "bytes": 48484,
+      "triangles": 968
     }
   ],
   "groups": [
@@ -5246,7 +5255,7 @@
     {
       "id": "tools",
       "name": "Tools",
-      "description": "For cutting the dust filter fabric from a sheet. Print the Pen Test Strip first and find the slot your pen runs in without play; the guide is built for 2mm (mesh_guide_slot_width in cad/config.scad). Lay the guide on the mesh, draw around the slot, cut down the middle of the line.",
+      "description": "For the dust filter fabric. Cutting it from a sheet: print the Pen Test Strip first and find the slot your pen runs in without play; the guide is built for 2mm (mesh_guide_slot_width in cad/config.scad). Lay the guide on the mesh, draw around the slot, cut down the middle of the line. Gluing it: stand the Glue Support on the table and drop the dust filter over it, front face down; glue the ledge and lay the mesh. The grid holds a heavy mesh flat while the glue sets, and stays clear of the glue.",
       "parts": [
         {
           "id": "mesh-guide",
@@ -5265,6 +5274,15 @@
           "options": {},
           "bytes": 59484,
           "triangles": 1188
+        },
+        {
+          "id": "glue-support",
+          "part": "glue-support",
+          "name": "Glue Support",
+          "file": "tool-glue-support.stl",
+          "options": {},
+          "bytes": 48484,
+          "triangles": 968
         }
       ]
     }

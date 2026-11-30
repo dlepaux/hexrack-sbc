@@ -53,7 +53,7 @@ describe('the fixture is a valid v6 manifest', () => {
 });
 
 describe('tools', () => {
-  const toolSlots: string[] = ['mesh-guide', 'mesh-guide-test-strip'];
+  const toolSlots: string[] = ['glue-support', 'mesh-guide', 'mesh-guide-test-strip'];
 
   it('are published once each', () => {
     expect(manifest.parts.filter((p) => toolSlots.includes(p.part)).map((p) => p.part).sort()).toEqual(
@@ -72,7 +72,7 @@ describe('tools', () => {
     expect(r.parts.filter((p) => toolSlots.includes(p.part))).toEqual([]);
   });
 
-  // The configurator's "Print the cutting guide" link scrolls to the group by this id, and
+  // The configurator's "Print the tools" link scrolls to the group by this id, and
   // hides itself when no group has it: a renamed group would make the link vanish silently.
   it('sit in the gallery group the configurator links to', () => {
     const group = manifest.groups.find((g) => g.id === TOOLS_GROUP_ID);

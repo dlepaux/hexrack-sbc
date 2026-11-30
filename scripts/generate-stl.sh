@@ -545,16 +545,19 @@ done
 # ----------------------------------------------------------------------------
 # Tools — printed to build a case, not part of one
 # ----------------------------------------------------------------------------
-# The fabric cutting guide and the pen test strip its slot is sized with. Their own
-# entry point, cad/mesh-guide.scad, and their own slots: the configurator resolves case
-# slots by name, so these reach the gallery and never a unit's parts list.
-for entry in "guide:mesh-guide:Mesh Cutting Guide" "test-strip:mesh-guide-test-strip:Pen Test Strip"; do
-    which="${entry%%:*}"; rest="${entry#*:}"
-    slot="${rest%%:*}"; label="${rest#*:}"
+# For the filter fabric: the cutting guide and the pen test strip its slot is sized with
+# (cad/mesh-guide.scad), and the grid that holds the mesh flat while it is glued
+# (cad/glue-support.scad). Each entry is <source>:<part>:<slot>:<label>; a source picks its
+# part with <source, dashes as underscores>_part. Their own slots: the configurator
+# resolves case slots by name, so these reach the gallery and never a unit's parts list.
+for entry in "mesh-guide:guide:mesh-guide:Mesh Cutting Guide" \
+             "mesh-guide:test-strip:mesh-guide-test-strip:Pen Test Strip" \
+             "glue-support:support:glue-support:Glue Support"; do
+    IFS=: read -r source which slot label <<< "$entry"
     file="tool-${slot}.stl"
     echo "  → $file"
-    if ! run_openscad "$OUTPUT_DIR/$file" "cad/mesh-guide.scad" \
-                -D "mesh_guide_part=\"$which\""; then
+    if ! run_openscad "$OUTPUT_DIR/$file" "cad/${source}.scad" \
+                -D "${source//-/_}_part=\"$which\""; then
         echo "  ⚠ Warning: $file failed, continuing..."
         continue
     fi
@@ -594,7 +597,7 @@ if [ "$GENERATE_MANIFEST" = true ]; then
         "description": "Alternative Back Bottom and Back Face halves for cases that do not receive a neighbour on all three downward faces. Print the two with the SAME dovetail code — a Back Face that does not carry a groove through seals it shut on the Back Bottom." },
       { "id": "tools",
         "name": "Tools",
-        "description": "For cutting the dust filter fabric from a sheet. Print the Pen Test Strip first and find the slot your pen runs in without play; the guide is built for {slot_width}mm (mesh_guide_slot_width in cad/config.scad). Lay the guide on the mesh, draw around the slot, cut down the middle of the line." }
+        "description": "For the dust filter fabric. Cutting it from a sheet: print the Pen Test Strip first and find the slot your pen runs in without play; the guide is built for {slot_width}mm (mesh_guide_slot_width in cad/config.scad). Lay the guide on the mesh, draw around the slot, cut down the middle of the line. Gluing it: stand the Glue Support on the table and drop the dust filter over it, front face down; glue the ledge and lay the mesh. The grid holds a heavy mesh flat while the glue sets, and stays clear of the glue." }
     ]'
 
     # The guide's slot width, READ FROM THE CAD like the layout below: this text said 1.5mm
