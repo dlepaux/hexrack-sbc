@@ -4,6 +4,7 @@ import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
 import { PartCard } from './part-card';
 import type { PartGroup as PartGroupType } from '../types/manifest';
+import { groupAnchor } from '../lib/gallery';
 
 interface PartGroupProps {
   group: PartGroupType;
@@ -45,7 +46,7 @@ export function PartGroup({ group, baseUrl }: PartGroupProps) {
   };
 
   return (
-    <section className="py-8">
+    <section id={groupAnchor(group.id)} className="scroll-mt-6 py-8">
       <div className="flex items-center justify-between mb-6">
         <div>
           <h3 className="text-2xl font-bold text-white flex items-center gap-3">

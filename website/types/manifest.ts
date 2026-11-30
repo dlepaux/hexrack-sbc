@@ -43,6 +43,9 @@ export type PartSlot =
  */
 export type ToolSlot = 'mesh-guide' | 'mesh-guide-test-strip';
 
+/** The gallery group generate-stl.sh files the tools under. */
+export const TOOLS_GROUP_ID = 'tools';
+
 export interface PartOptions {
   board?: Board;
   ventPattern?: VentPattern;

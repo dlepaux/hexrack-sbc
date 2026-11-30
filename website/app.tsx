@@ -1,9 +1,12 @@
 import { useState } from 'react';
+import { flushSync } from 'react-dom';
 import { useManifest } from './hooks/use-manifest';
 import { Hero } from './components/hero';
 import { BuildSteps } from './components/build-steps';
 import { Configurator } from './components/configurator';
 import { PartGroup } from './components/part-group';
+import { groupAnchor } from './lib/gallery';
+import { TOOLS_GROUP_ID } from './types/manifest';
 import { Footer } from './components/footer';
 import { Loading } from './components/loading';
 import { ErrorState } from './components/error-state';
@@ -17,6 +20,13 @@ function App() {
 
   const baseUrl = `${import.meta.env.BASE_URL}stl/`;
   const galleryCount = manifest.groups.reduce((n, g) => n + g.parts.length, 0);
+  // A manifest from before the tools existed has no group to send anyone to.
+  const hasTools = manifest.groups.some((g) => g.id === TOOLS_GROUP_ID);
+  const openTools = () => {
+    // The gallery is collapsed by default, so the section has to render before it can be scrolled to.
+    flushSync(() => setShowGallery(true));
+    document.getElementById(groupAnchor(TOOLS_GROUP_ID))?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100">
@@ -34,7 +44,11 @@ function App() {
             Place cells, choose a board for each, and pick a look. The preview and the parts list
             update with every change.
           </p>
-          <Configurator manifest={manifest} baseUrl={baseUrl} />
+          <Configurator
+            manifest={manifest}
+            baseUrl={baseUrl}
+            onOpenTools={hasTools ? openTools : undefined}
+          />
         </section>
 
         <BuildSteps hardware={manifest.hardware} boards={manifest.axes.board} />

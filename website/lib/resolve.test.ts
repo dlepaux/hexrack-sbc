@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../fixtures/manifest.json';
-import { SCHEMA_VERSION, type Manifest } from '../types/manifest';
+import { SCHEMA_VERSION, TOOLS_GROUP_ID, type Manifest } from '../types/manifest';
 import { DIRECTIONS, cellKey, type CellKey, type Unit } from './rack';
 import { backFaceVent, entryName, resolveRack, type RackConfig, type ResolvedPart } from './resolve';
 
@@ -70,6 +70,13 @@ describe('tools', () => {
     );
     expect(r.missing).toEqual([]);
     expect(r.parts.filter((p) => toolSlots.includes(p.part))).toEqual([]);
+  });
+
+  // The configurator's "Print the cutting guide" link scrolls to the group by this id, and
+  // hides itself when no group has it: a renamed group would make the link vanish silently.
+  it('sit in the gallery group the configurator links to', () => {
+    const group = manifest.groups.find((g) => g.id === TOOLS_GROUP_ID);
+    expect(group?.parts.map((p) => p.part).sort()).toEqual(toolSlots);
   });
 });
 
