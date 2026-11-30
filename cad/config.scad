@@ -50,6 +50,17 @@ fan_depth = 31; // Noctua 92mm
 // assignment was.
 dust_filter_depth = 4 - OVERLAP;   // sectionDust()'s default depth
 
+// The dust ring's window and the glue pocket behind it, as the `wall` argument
+// honeycomb_box_inner_twice() takes -- which insets the flats by TWICE the value, so 6.8
+// puts the window 13.6mm in from the outer profile's flats and the pocket 4mm wider than
+// the window on every side. The fabric is cut to the pocket, so the mesh cutting guide
+// (cad/mesh-guide.scad) reads it from here rather than from a second copy of the number.
+dust_window_inset = 6.8;
+dust_glue_inset   = dust_window_inset - 2;
+
+// Point-to-point diameter of the glue pocket, i.e. the largest fabric hexagon that fits.
+function dust_pocket_p2p() = (body_width - tolerance) - 4 * dust_glue_inset / cos(30);
+
 // The dust filter's retaining ribs and the face's receiving grooves are ONE joint seen
 // from two parts, so the plane they meet on is defined here and read by both. It is
 // anchored to the FRONT of the case, where the filter actually seats.
@@ -361,6 +372,34 @@ dust_vein_hub   = 12;
 // stay editable.
 dust_voronoi_seeds = [[-6, 5], [27, 24], [-30, 28], [-34, -22], [7, -33], [36, -10]];
 dust_voronoi_round = 4;  // corner radius of each cell, mm
+
+// ============================================================================
+// MESH CUTTING GUIDE (cad/mesh-guide.scad)
+// ============================================================================
+// A flat plate laid on the filter mesh, with a hexagonal slot the pen runs in, so the
+// line cannot wander and the mesh is held down on both sides of it. Cut down the middle
+// of the drawn line. Not a case part: it is the tool the fabric is cut with (HR-22).
+//
+// The line is the glue pocket (dust_pocket_p2p) less mesh_guide_clearance at every flat,
+// so a piece cut slightly off the line still drops into the pocket.
+//
+// One hexagon, 148 x 131mm: a short print that fits any bed printing the case.
+// A three-cell plate sharing its inner edges was built and dropped as overkill (HR-22).
+mesh_guide_clearance  = 0.5;      // per flat, between the line and the pocket wall, mm
+mesh_guide_slot_width = 1.5;      // the pen's tip; pick it with the test strip
+mesh_guide_thickness  = 3;
+mesh_guide_chamfer    = 1;        // 45-degree lead-in at the top of the slot
+mesh_guide_margin     = 10;       // frame left outside the outermost line
+// The island is held to the frame by a disc at each of the line's six corners. The pen
+// line stops short of each corner by about half of this; the scissors join the sides.
+mesh_guide_bridge     = 6;        // diameter, mm; 0 frees the island (tests only)
+// The island is open in the middle (HR-22: "just the practical zones to hold it down").
+mesh_guide_band       = 8;        // solid band inside the line, pressing the mesh flat
+mesh_guide_pad        = 40;       // centre pad the hand presses, diameter
+mesh_guide_spoke      = 8;        // width of the three spokes from the pad to the band
+
+// The pen test strip: one straight slot per width, each engraved with its width.
+mesh_guide_test_widths = [1.0, 1.5, 2.0, 2.5];
 
 // ============================================================================
 // SBC MOUNTING SUPPORTS

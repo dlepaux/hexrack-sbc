@@ -14,6 +14,7 @@ A stackable, parametric enclosure system designed in OpenSCAD. Each unit houses 
 ```
 cad/                   OpenSCAD parametric design
   config.scad            Master configuration (dimensions, presets, tolerances)
+  mesh-guide.scad        Fabric cutting guide (a tool, not a case part)
   body.scad              Main entry point for rendering
   sections/body/         Body modules (face, fan, back, feet)
   components/            Reusable parts (rails, snap-fits, dovetails)
@@ -102,6 +103,21 @@ derives it from the hexagon band and publishes it as `manifest.labelLimit`. "NOD
 and "NODE-01-RACK-ABCD" are both 17 characters and span 70.8mm and 74.1mm. Past the limit
 the glyphs run off the flat and quietly stop cutting, so the field measures the real text
 in the real font and the CAD asserts it again during the render.
+
+### Cutting the filter fabric
+
+The fabric is glued into a hexagonal pocket at the back of the dust filter. To cut it
+from a sheet, print `cad/mesh-guide.scad`: a flat plate with a hexagonal slot the pen
+runs in, so the line can't wander and the mesh is held down on both sides of it. The
+line is the pocket less 0.5mm on every flat, computed from the same numbers as the ring.
+
+1. Print the test strip first (`mesh_guide_part = "test-strip"`, about 10 minutes) and
+   set `mesh_guide_slot_width` to the slot your pen runs in without play.
+2. Print the guide: one hexagon, 148 × 131mm.
+3. Lay it flat side down on the mesh and draw around the slot. For the next piece, lay
+   one side of the slot over a line already drawn, so neighbouring pieces share it.
+4. Cut down the middle of the line. The small gap at each corner is where the plate's
+   bridges hold the inner islands; join the sides there with the scissors.
 
 ## CI/CD
 

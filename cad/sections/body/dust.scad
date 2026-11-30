@@ -53,7 +53,7 @@ module dustLabelCutter(outer_p2p, inner_p2p, centre_xz) {
   safe_width = 2 * (band_mid - dust_label_size / 2) * tan(30);
 
   // Published so the website can gate its label input on the REAL bound. Deriving it in
-  // TypeScript instead would need sectionDust()'s 6.8 inner-wall literal, and a second copy
+  // TypeScript instead would need dust_window_inset, and a second copy
   // of that number is the drift layout-export.scad exists to prevent. Emitted before the
   // loop so the blank published render carries it too -- that render is the one the build
   // harvests, and a limit that only appeared for labelled parts would never be harvested at
@@ -106,8 +106,8 @@ module sectionDust(depth=4 - OVERLAP) {
   // The window's 45-degree chamfer, on the front face. See dust_chamfer_max in config.scad
   // for why it stops where it does: the band is shared with the label.
   glue_depth = 0.32;
-  band       = 2 * 6.8 - wall_thickness;   // between the ring's two hexagons, at the flats
-  window_p2p = size - 4 * 6.8 / cos(30);   // the window honeycomb_box_inner_twice() cuts
+  band       = 2 * dust_window_inset - wall_thickness;   // between the ring's two hexagons, at the flats
+  window_p2p = size - 4 * dust_window_inset / cos(30);   // the window honeycomb_box_inner_twice() cuts
   chamfer    = max(0, min(dust_chamfer_max, depth - glue_depth,
                           band - dust_label_size - 2 * dust_label_margin));
 
@@ -122,10 +122,10 @@ module sectionDust(depth=4 - OVERLAP) {
 
         // Inner cutout - with top/bottom trimmed
         translate([0, -1, 0])
-        honeycomb_box_inner_twice((body_width-tolerance), wall_thickness, 6.8);
+        honeycomb_box_inner_twice((body_width-tolerance), wall_thickness, dust_window_inset);
 
         translate([0, depth - glue_depth + EPS, 0])
-        honeycomb_box_inner_twice((body_width-tolerance), glue_depth, 6.8 - 2);
+        honeycomb_box_inner_twice((body_width-tolerance), glue_depth, dust_glue_inset);
 
         // The same hexagon as the window, a chamfer wider at the front face (y = 0) and
         // the window's own size one chamfer in. Diameters are point-to-point, so a
@@ -153,7 +153,7 @@ module sectionDust(depth=4 - OVERLAP) {
         intersection() {
           translate([size / 2, 0, size / 2])
             dustSupportSolid(dust_support, window_p2p, depth - glue_depth);
-          honeycomb_box_inner_twice(size, depth, 6.8 - (chamfer + 0.2) / 2);
+          honeycomb_box_inner_twice(size, depth, dust_window_inset - (chamfer + 0.2) / 2);
         }
     }
 
