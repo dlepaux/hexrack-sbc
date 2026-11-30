@@ -2701,6 +2701,24 @@
       "triangles": 12440,
       "variant": "WiFi Antennas \u2014 Vent: grid \u2014 Dovetails (match Back Bottom): bottom-left + bottom-right",
       "excludeFromDownloadAll": true
+    },
+    {
+      "id": "mesh-guide",
+      "part": "mesh-guide",
+      "name": "Mesh Cutting Guide",
+      "file": "tool-mesh-guide.stl",
+      "options": {},
+      "bytes": 48084,
+      "triangles": 960
+    },
+    {
+      "id": "mesh-guide-test-strip",
+      "part": "mesh-guide-test-strip",
+      "name": "Pen Test Strip",
+      "file": "tool-mesh-guide-test-strip.stl",
+      "options": {},
+      "bytes": 59484,
+      "triangles": 1188
     }
   ],
   "groups": [
@@ -5222,6 +5240,31 @@
           "triangles": 12440,
           "variant": "WiFi Antennas \u2014 Vent: grid \u2014 Dovetails (match Back Bottom): bottom-left + bottom-right",
           "excludeFromDownloadAll": true
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "name": "Tools",
+      "description": "For cutting the dust filter fabric from a sheet. Print the Pen Test Strip first and find the slot your pen runs in without play; the guide is built for 1.5mm (mesh_guide_slot_width in cad/config.scad). Lay the guide on the mesh, draw around the slot, cut down the middle of the line.",
+      "parts": [
+        {
+          "id": "mesh-guide",
+          "part": "mesh-guide",
+          "name": "Mesh Cutting Guide",
+          "file": "tool-mesh-guide.stl",
+          "options": {},
+          "bytes": 48084,
+          "triangles": 960
+        },
+        {
+          "id": "mesh-guide-test-strip",
+          "part": "mesh-guide-test-strip",
+          "name": "Pen Test Strip",
+          "file": "tool-mesh-guide-test-strip.stl",
+          "options": {},
+          "bytes": 59484,
+          "triangles": 1188
         }
       ]
     }

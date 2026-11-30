@@ -107,7 +107,8 @@ in the real font and the CAD asserts it again during the render.
 ### Cutting the filter fabric
 
 The fabric is glued into a hexagonal pocket at the back of the dust filter. To cut it
-from a sheet, print `cad/mesh-guide.scad`: a flat plate with a hexagonal slot the pen
+from a sheet, print the guide (in the [configurator](https://dlepaux.github.io/hexrack-sbc/)'s
+published parts, under Tools, or from `cad/mesh-guide.scad`): a flat plate with a hexagonal slot the pen
 runs in, so the line can't wander and the mesh is held down on both sides of it. The
 line is the pocket less 0.5mm on every flat, computed from the same numbers as the ring.
 

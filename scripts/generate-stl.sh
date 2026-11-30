@@ -542,6 +542,25 @@ for board in rock5b+ rpi5_pironman; do
     done
 done
 
+# ----------------------------------------------------------------------------
+# Tools — printed to build a case, not part of one
+# ----------------------------------------------------------------------------
+# The fabric cutting guide and the pen test strip its slot is sized with. Their own
+# entry point, cad/mesh-guide.scad, and their own slots: the configurator resolves case
+# slots by name, so these reach the gallery and never a unit's parts list.
+for entry in "guide:mesh-guide:Mesh Cutting Guide" "test-strip:mesh-guide-test-strip:Pen Test Strip"; do
+    which="${entry%%:*}"; rest="${entry#*:}"
+    slot="${rest%%:*}"; label="${rest#*:}"
+    file="tool-${slot}.stl"
+    echo "  → $file"
+    if ! run_openscad "$OUTPUT_DIR/$file" "cad/mesh-guide.scad" \
+                -D "mesh_guide_part=\"$which\""; then
+        echo "  ⚠ Warning: $file failed, continuing..."
+        continue
+    fi
+    record_part "tools" "$slot" "$slot" "$label" "$file" '{}'
+done
+
 # ============================================================================
 # GENERATE MANIFEST (CI only)
 # ============================================================================
@@ -572,7 +591,10 @@ if [ "$GENERATE_MANIFEST" = true ]; then
         "description": "Alternative Back Bottom and Back Face halves for cases that do not receive a neighbour on all three downward faces. Print the two with the SAME dovetail code — a Back Face that does not carry a groove through seals it shut on the Back Bottom." },
       { "id": "dovetails-pironman",
         "name": "Intercase Dovetails: RPi5 Pironman",
-        "description": "Alternative Back Bottom and Back Face halves for cases that do not receive a neighbour on all three downward faces. Print the two with the SAME dovetail code — a Back Face that does not carry a groove through seals it shut on the Back Bottom." }
+        "description": "Alternative Back Bottom and Back Face halves for cases that do not receive a neighbour on all three downward faces. Print the two with the SAME dovetail code — a Back Face that does not carry a groove through seals it shut on the Back Bottom." },
+      { "id": "tools",
+        "name": "Tools",
+        "description": "For cutting the dust filter fabric from a sheet. Print the Pen Test Strip first and find the slot your pen runs in without play; the guide is built for 1.5mm (mesh_guide_slot_width in cad/config.scad). Lay the guide on the mesh, draw around the slot, cut down the middle of the line." }
     ]'
 
     # ------------------------------------------------------------------------

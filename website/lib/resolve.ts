@@ -14,7 +14,7 @@
  * deliberately absent -- see PartSource.
  */
 
-import type { Face, Manifest, Part, PartSlot } from '../types/manifest';
+import type { CasePart, Face, Manifest, Part, PartSlot } from '../types/manifest';
 import { engravedLabel } from './labels';
 import {
   type CellKey,
@@ -106,8 +106,8 @@ function findPart(
   manifest: Manifest,
   slot: PartSlot,
   match: (p: Part) => boolean,
-): Part | undefined {
-  return manifest.parts.find((p) => p.part === slot && match(p));
+): CasePart | undefined {
+  return manifest.parts.find((p): p is CasePart => p.part === slot && match(p));
 }
 
 const faceList = (faces: readonly Face[]): string =>
@@ -143,7 +143,7 @@ export function entryName(
 /** One part of one unit, before any aggregation. `found` is absent when the build lacks it. */
 export interface UnitPart {
   slot: PartSlot;
-  found: Part | undefined;
+  found: CasePart | undefined;
   describe: string;
   note?: string;
 }
@@ -241,7 +241,7 @@ export function unitParts(
 
 /** Groups the units that print the identical part, so the sheet says "x3" rather than listing three. */
 interface Aggregated {
-  found: Part;
+  found: CasePart;
   part: PartSlot;
   name: string;
   note?: string;
@@ -265,7 +265,7 @@ export function resolveRack(manifest: Manifest, config: RackConfig): ResolvedRac
   const missing: string[] = [];
 
   const add = (
-    found: Part | undefined,
+    found: CasePart | undefined,
     describe: string,
     opts: { note?: string; cell?: CellKey; labelTop?: string; labelBottom?: string } = {},
   ) => {

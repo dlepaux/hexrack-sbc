@@ -82,7 +82,30 @@ unpriced=$(jq -r '[.axes.board.values[] as $b | .hardware[] | select(has("perBoa
                    | select(.perBoard[$b] == null) | "\(.id)/\($b)"] | join(" ")' "$MANIFEST")
 [ -z "$unpriced" ] || fail "hardware without a count for every board: $unpriced"
 
+# Every slot is one the website knows. An unknown one is a part no resolver asks for: a
+# typo in generate-stl.sh would publish a case part the configurator can never download.
+unknown=$(jq -r '[.parts[].part] | unique
+                 - ["dust","face","fan","feet","feet-pad","back-top","back-bottom","back-face",
+                    "mesh-guide","mesh-guide-test-strip"] | join(" ")' "$MANIFEST")
+[ -z "$unknown" ] || fail "part slot(s) the website does not know: $unknown"
+
 [ "$FAILURES" -eq 0 ] && pass "shape"
+
+# ---------------------------------------------------------------------------
+# 1b. Tools
+# ---------------------------------------------------------------------------
+# The fabric cutting guide and its pen test strip: each built once, and listed in the
+# gallery's Tools group, never among a case's parts.
+for slot in mesh-guide mesh-guide-test-strip; do
+    n=$(jq -r --arg s "$slot" '[.parts[] | select(.part == $s)] | length' "$MANIFEST")
+    groups=$(jq -r --arg s "$slot" \
+             '[.groups[] | select(any(.parts[]; .part == $s)) | .id] | join(",")' "$MANIFEST")
+    if [ "$n" = 1 ] && [ "$groups" = tools ]; then
+        pass "tool $slot published once, in the Tools group"
+    else
+        fail "tool $slot: $n part(s), in group(s) '${groups}' (want 1, in 'tools')"
+    fi
+done
 
 # ---------------------------------------------------------------------------
 # 2. Completeness over the axis cross-product

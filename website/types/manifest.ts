@@ -34,6 +34,15 @@ export type PartSlot =
   | 'dust' | 'face' | 'fan' | 'feet' | 'feet-pad'
   | 'back-top' | 'back-bottom' | 'back-face';
 
+/**
+ * Printed tools, not case parts: the fabric cutting guide and the pen test strip it is
+ * sized with (cad/mesh-guide.scad). Gallery only. The resolver asks for case slots by
+ * name, so a tool can never land in a unit's parts list, its zip or its preview; adding
+ * them needed no schema bump, because a page that predates them shows them in the
+ * gallery and resolves exactly as before.
+ */
+export type ToolSlot = 'mesh-guide' | 'mesh-guide-test-strip';
+
 export interface PartOptions {
   board?: Board;
   ventPattern?: VentPattern;
@@ -47,7 +56,7 @@ export interface PartOptions {
 export interface Part {
   id: string;
   /** Stable slot this part fills. The resolver keys off this, not off `id` or `file`. */
-  part: PartSlot;
+  part: PartSlot | ToolSlot;
   name: string;
   file: string;
   options: PartOptions;
@@ -57,6 +66,9 @@ export interface Part {
   variant?: string;
   excludeFromDownloadAll?: boolean;
 }
+
+/** A part that fills a case slot: what the resolver returns. */
+export type CasePart = Part & { part: PartSlot };
 
 export interface Axes {
   board: { values: Board[]; labels: Record<string, string> };

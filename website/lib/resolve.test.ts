@@ -52,6 +52,27 @@ describe('the fixture is a valid v6 manifest', () => {
   });
 });
 
+describe('tools', () => {
+  const toolSlots: string[] = ['mesh-guide', 'mesh-guide-test-strip'];
+
+  it('are published once each', () => {
+    expect(manifest.parts.filter((p) => toolSlots.includes(p.part)).map((p) => p.part).sort()).toEqual(
+      toolSlots,
+    );
+  });
+
+  // The cutting guide is printed once per workshop, not once per case: a rack's parts list,
+  // zip and preview must never carry it.
+  it('never land in a rack', () => {
+    const r = resolveRack(
+      manifest,
+      config({ units: rack([0, 0], [0, 1], [1, 0]), feetStyle: 'x-pads' }),
+    );
+    expect(r.missing).toEqual([]);
+    expect(r.parts.filter((p) => toolSlots.includes(p.part))).toEqual([]);
+  });
+});
+
 describe('resolving a single unit', () => {
   it('produces the six parts a lone unit needs, and no feet', () => {
     const r = resolveRack(manifest, config());
