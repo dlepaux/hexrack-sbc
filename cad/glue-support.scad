@@ -41,41 +41,40 @@ module triangleGrid(radius, pitch, rib) {
         translate([-radius, i * pitch - rib / 2]) square([2 * radius, rib]);
 }
 
-// The lip: a hexagonal band round the foot whose outer face runs parallel to the window's
-// 45-degree chamfer, glue_support_lip_clearance inside it, so the ring drops over it and
-// is centred. Inside, it reaches halfway under the grid's rim: overlapping, not flush,
-// since a lip whose inner wall lies on the rim's leaves coincident faces where the ribs meet.
-module glueSupportLip(join) {
-  chamfer = dust_window_chamfer();
-  h = glue_support_lip_height;
-  out = glue_window_apothem() + chamfer - glue_support_lip_clearance;
-  assert(chamfer > 0, "the ring has no front chamfer for the lip to fit");
-  assert(h < chamfer, "the lip is taller than the chamfer it sits in");
-  difference() {
-    cylinder(d1 = hex_p2p(out), d2 = hex_p2p(out - h), h = h, $fn = 6);
-    translate([0, 0, -1]) cylinder(d = hex_p2p(join), h = h + 2, $fn = 6);
-  }
-}
-
+// One solid, built without a union: a hexagonal plate whose foot widens into the lip, with
+// the grid's openings cut straight through it. The lip is a band round the foot whose outer
+// face runs parallel to the window's 45-degree chamfer, glue_support_lip_clearance inside it,
+// so the ring drops over it and is centred.
+//
+// Why no union: the lip and the plate both lie on the bed, and a union of solids sharing a
+// face is up to the CSG kernel. OpenSCAD 2026.01 merged them; the 2026.11 nightly CI runs
+// left the shared bed face doubled, which is a non-manifold part a slicer has to guess at.
+// rotate_extrude with $fn = 6 turns the profile into a hexagon with a vertex on +X, the
+// same orientation as circle($fn = 6), so the profile's radii are circumradii.
 module glueSupport() {
   a = glue_support_apothem();
   h = glue_support_height();
   inner = a - glue_support_rim;
+  chamfer = dust_window_chamfer();
+  lip_h = glue_support_lip_height;
+  out = glue_window_apothem() + chamfer - glue_support_lip_clearance;
+  r = function(apothem) hex_p2p(apothem) / 2;
   assert(inner > glue_support_pitch, "the rim leaves no room for the grid");
-  assert(h > glue_support_lip_height, "the glue pocket floor is below the lip");
+  assert(h > lip_h, "the glue pocket floor is below the lip");
+  assert(chamfer > 0, "the ring has no front chamfer for the lip to fit");
+  assert(lip_h < chamfer, "the lip is taller than the chamfer it sits in");
+  assert(out - lip_h > a, "the lip's top is inside the rim: no step for the ring to sit over");
 
-  glueSupportLip(a - glue_support_rim / 2);
-  linear_extrude(height = h)
-    union() {
-      difference() {
-        circle(d = hex_p2p(a), $fn = 6);
-        circle(d = hex_p2p(inner), $fn = 6);
-      }
-      intersection() {
-        circle(d = hex_p2p(inner) + EPS, $fn = 6);
-        triangleGrid(hex_p2p(a) / 2, glue_support_pitch, glue_support_rib);
-      }
-    }
+  difference() {
+    rotate_extrude($fn = 6)
+      polygon([[0, 0], [r(out), 0], [r(out - lip_h), lip_h], [r(a), lip_h], [r(a), h], [0, h]]);
+    translate([0, 0, -1])
+      linear_extrude(height = h + 2)
+        difference() {
+          circle(d = hex_p2p(inner), $fn = 6);
+          triangleGrid(r(a), glue_support_pitch, glue_support_rib);
+        }
+  }
 }
 
 // The dust ring as it lies on the support: front face down on z = 0, back face up, its

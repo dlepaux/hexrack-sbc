@@ -2726,8 +2726,8 @@
       "name": "Glue Support",
       "file": "tool-glue-support.stl",
       "options": {},
-      "bytes": 48484,
-      "triangles": 968
+      "bytes": 48084,
+      "triangles": 960
     }
   ],
   "groups": [
@@ -5281,8 +5281,8 @@
           "name": "Glue Support",
           "file": "tool-glue-support.stl",
           "options": {},
-          "bytes": 48484,
-          "triangles": 968
+          "bytes": 48084,
+          "triangles": 960
         }
       ]
     }
