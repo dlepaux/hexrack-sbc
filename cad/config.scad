@@ -181,7 +181,9 @@ pironman_offset_for_nvme = 7;
 //   - honeycomb_padding_bottom: Honeycomb padding from bottom edge
 //   - honeycomb_pattern_z_offset: Honeycomb vertical offset adjustment
 //
-//   - support_mandatory_standoff_height: Mandatory standoff height for supports, 0, 5, 10, 15 or 20
+//   - support_mandatory_standoff_height: Height of the bought M2.5 standoffs between the
+//     boss tops and the board, in mm. Only the bosses move with it: the board stays at
+//     board_z, so a change reprints back-bottom alone and the back face still fits.
 //
 // Board final Z position calculated as:
 //   board_z = z_offset + panel_thickness + standoff_z_offset
@@ -190,7 +192,7 @@ pironman_offset_for_nvme = 7;
 //       Edit get_natural_board_width/depth() to change board dimensions
 //       Use setup.scad to visually configure offset values
 
-// Rock5b+ Case Standoff: 7.43mm (dual middle support)
+// Rock 5B+: 15mm standoffs
 board_y_global_offset = -2;
 preset_rock5b = [
   "rock5b+", 0, 0, -0.7 + board_y_global_offset, 5,
@@ -200,13 +202,13 @@ preset_rock5b = [
   15,
 ];
 
-// Pironman Case Standoff: 5mm
+// Pi 5 + Pironman 5 Max: 6mm standoffs, all seven holes (the adapter bosses carry its 3mm step)
 preset_pironman = [
   "rpi5_pironman", 0, 40.5, -2.5 + board_y_global_offset, 0,
   28,
   -1.50, 0, -1, 0,
   40, 20, 0, 0,
-  5,
+  6,
 ];
 
 // Empty (short: 84, large: )
@@ -581,7 +583,7 @@ pad_x_offset=16;
 //   "back-face"    - Back section with rails (for printing)
 //   "back-bottom"  - Back section with rails (for printing)
 body_part = "assembly";
-bodyAssembly_space = 0;
+bodyAssembly_space = 50;
 
 back_mounting_brackets_bevel_size = 10;
 back_mounting_brackets_width=10;
@@ -625,7 +627,7 @@ body_front_face_style = "fractal";
 //   "test"               - Rock5b+
 //   "empty"              - No board
 // drawer_board = "rock5b+";
-drawer_board = "rock5b+";
+drawer_board = "rpi5_pironman";
 
 drawer_preset =
   drawer_board == "rock5b+" ? preset_rock5b
