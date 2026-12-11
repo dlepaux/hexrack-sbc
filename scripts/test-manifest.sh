@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # ============================================================================
-# MANIFEST v6 CONTRACT TEST
+# MANIFEST v7 CONTRACT TEST
 # ============================================================================
 # The manifest is the ONLY interface between the CI build and the configurator.
 # The configurator generates its controls from `.axes` and resolves parts by
@@ -50,7 +50,7 @@ for path in schemaVersion generated commit axes layout labelLimit hardware parts
 done
 
 ver=$(jq -r '.schemaVersion // 0' "$MANIFEST")
-[ "$ver" = "6" ] || fail "schemaVersion is $ver, expected 6"
+[ "$ver" = "7" ] || fail "schemaVersion is $ver, expected 7"
 
 # Every part needs the fields the resolver reads. A part without `part` or `options`
 # is invisible to the configurator no matter how well-formed the rest of it is.
@@ -81,6 +81,16 @@ fi
 unpriced=$(jq -r '[.axes.board.values[] as $b | .hardware[] | select(has("perBoard"))
                    | select(.perBoard[$b] == null) | "\(.id)/\($b)"] | join(" ")' "$MANIFEST")
 [ -z "$unpriced" ] || fail "hardware without a count for every board: $unpriced"
+
+# Board-mount hardware is counted only under its own mount. An entry naming a mount the
+# axis lacks is never counted; a mount with no entry totals its board fasteners as zero.
+stray=$(jq -r '[.hardware[] | select(has("boardMount")) | .boardMount] - .axes.boardMount.values
+               | join(" ")' "$MANIFEST")
+[ -z "$stray" ] || fail "hardware for board mount(s) the axis does not offer: $stray"
+unmounted=$(jq -r '. as $m | [.axes.boardMount.values[]
+                   | select(. as $v | [$m.hardware[] | select(.boardMount == $v)] | length != 1)]
+                   | join(" ")' "$MANIFEST")
+[ -z "$unmounted" ] || fail "board mount(s) without exactly one hardware entry: $unmounted"
 
 # Every slot is one the website knows. An unknown one is a part no resolver asks for: a
 # typo in generate-stl.sh would publish a case part the configurator can never download.
@@ -122,7 +132,7 @@ fi
 # Resolution rules, expressed once here and mirrored by the website resolver:
 #   face         <- ventPattern x frontCircle
 #   back-top     <- male dovetail subset
-#   back-bottom  <- board x female subset
+#   back-bottom  <- board x boardMount x female subset
 #   back-face    <- board x antennas x backFaceVent(ventPattern) x female subset
 #   feet         <- feetStyle (x ventPattern, for a style whose parts carry one)
 #   dust         <- dustSupport
@@ -148,6 +158,7 @@ RESULT=$(jq -r '
   | ($ax.antennas.values)               as $antennas
   | ($ax.feetStyle.values)              as $feetStyles
   | ($ax.dustSupport.values)            as $dustSupports
+  | ($ax.boardMount.values)             as $boardMounts
   | subsets($ax.faces.male)             as $maleSets
   | subsets($ax.faces.female)           as $femaleSets
 
@@ -189,11 +200,12 @@ RESULT=$(jq -r '
                 | length) } ),
 
       # --- back-bottom -----------------------------------------------------
-      ( $boards[] as $b | $femaleSets[] as $s
-        | { want: "back-bottom \($b) \($s)",
+      ( $boards[] as $b | $boardMounts[] as $mt | $femaleSets[] as $s
+        | { want: "back-bottom \($b) mount=\($mt) \($s)",
             n: ([ $m.parts[]
                   | select(.part == "back-bottom"
                            and .options.board == $b
+                           and .options.boardMount == $mt
                            and sameset(.options.dovetails; $s)) ] | length) } ),
 
       # --- back-face -------------------------------------------------------
@@ -255,6 +267,15 @@ if [ -f cad/config.scad ]; then
         fail "axes.dustSupport.default is '$man_dust' but cad/config.scad defaults to '$cad_dust'"
     else
         pass "default dust support agrees with cad/config.scad ('$man_dust')"
+    fi
+
+    # And for the board mount: the un-suffixed body-back-bottom-<board>.stl is the default.
+    cad_mount=$(sed -n 's/^board_mount *= *"\([a-z]*\)".*/\1/p' cad/config.scad | head -1)
+    man_mount=$(jq -r '.axes.boardMount.default' "$MANIFEST")
+    if [ -n "$cad_mount" ] && [ "$cad_mount" != "$man_mount" ]; then
+        fail "axes.boardMount.default is '$man_mount' but cad/config.scad defaults to '$cad_mount'"
+    else
+        pass "default board mount agrees with cad/config.scad ('$man_mount')"
     fi
 
     # The bound is only meaningful for the cap height it was derived at: safeWidthMm shrinks
@@ -347,9 +368,11 @@ if [ -n "${OS:-}" ]; then
             want=$(hw_val "$src")
             [ "$got" = "$want" ] || { fail "hardware $id.$field is $got but the CAD cuts $want"; hw_bad=1; }
         done
-        got=$(jq -r --arg b "$board" '.hardware[] | select(.id == "m2.5-insert") | .perBoard[$b]' "$MANIFEST")
-        want=$(hw_val inserts)
-        [ "$got" = "$want" ] || { fail "hardware m2.5-insert for $board is $got but the CAD cuts $want"; hw_bad=1; }
+        want=$(hw_val boardHoles)
+        for id in $(jq -r '.hardware[] | select(has("boardMount")) | .id' "$MANIFEST"); do
+            got=$(jq -r --arg i "$id" --arg b "$board" '.hardware[] | select(.id == $i) | .perBoard[$b]' "$MANIFEST")
+            [ "$got" = "$want" ] || { fail "hardware $id for $board is $got but the CAD cuts $want holes"; hw_bad=1; }
+        done
     done
     [ "$hw_bad" -eq 0 ] && pass "fastener counts agree with the CAD, for every board"
 fi

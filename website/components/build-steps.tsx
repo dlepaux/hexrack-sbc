@@ -3,17 +3,22 @@ import type { Axes, Fastener } from '../types/manifest';
 interface BuildStepsProps {
   hardware: Fastener[];
   boards: Axes['board'];
+  mounts: Axes['boardMount'];
 }
 
 /** What happens after the download, in the order it happens -- hence the numbers. */
-export function BuildSteps({ hardware, boards }: BuildStepsProps) {
+export function BuildSteps({ hardware, boards, mounts }: BuildStepsProps) {
   // Antenna posts only apply to some cells; the build sheet counts those for the real rack.
   const perUnit = hardware
     .filter((h) => h.perUnit > 0 || h.perBoard)
     .map((h) => ({
       id: h.id,
       // The manifest names carry their purpose after a dash; the list only needs the part.
-      name: h.name.split(' — ')[0],
+      // This page knows no rack, so each board-mount entry is listed as the alternative it is;
+      // the build sheet counts only the chosen one.
+      name:
+        h.name.split(' — ')[0] +
+        (h.boardMount ? ` (with ${(mounts.labels[h.boardMount] ?? h.boardMount).toLowerCase()})` : ''),
       qty: h.perUnit,
       // "4 on Rock 5B+, 7 on RPi 5 · Pironman" -- the count genuinely differs by board.
       byBoard: h.perBoard

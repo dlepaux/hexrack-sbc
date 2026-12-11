@@ -439,39 +439,53 @@ for board in rock5b+ rpi5_pironman; do
 
     echo "  Board: $board"
 
-    # Back bottom — the eight female dovetail combinations.
+    # Back bottom — the eight female dovetail combinations, per board mount.
     #
     # PAIRING: back-bottom and back-face must be printed with the SAME mask. The back
     # face's front lip refills the last 3mm of every groove that is not carried through
     # it (see back-face.scad), so a mismatched pair leaves a groove a neighbour's rail
     # cannot enter. The shared filename code is what pairs them: -b-bl goes with -b-bl.
-    for mask in $DOVETAIL_MASKS; do
+    # The mount suffix sits before the code so that pairing still reads at the end.
+    for mount in "${BOARD_MOUNTS[@]}"; do
+      if [ "$mount" = "$DEFAULT_BOARD_MOUNT" ]; then
+          msuffix=""; mlabel=""
+      else
+          msuffix="-$mount"; mlabel="Board mount: $mount hole"
+      fi
+      for mask in $DOVETAIL_MASKS; do
         code=$(dovetail_code "$mask" "${FEMALE_FACES[@]}")
         defn=$(dovetail_defn "$mask" "${FEMALE_FACES[@]}")
         if [ "$mask" -eq "$ALL_MASK" ]; then
-            id="back-bottom-$bkey"; file="body-back-bottom-${board}.stl"
-            g="$group"; variant=""; exclude=false
+            id="back-bottom-$bkey$msuffix"; file="body-back-bottom-${board}${msuffix}.stl"
+            g="$group"; dlabel=""
         else
-            id="back-bottom-$bkey-$code"; file="body-back-bottom-${board}-${code}.stl"
+            id="back-bottom-$bkey$msuffix-$code"; file="body-back-bottom-${board}${msuffix}-${code}.stl"
             g="$dgroup"
-            variant="Dovetails (match Back Face): $(dovetail_label "$mask" "${FEMALE_FACES[@]}")"
-            exclude=true
+            dlabel="Dovetails (match Back Face): $(dovetail_label "$mask" "${FEMALE_FACES[@]}")"
         fi
+        variant=""
+        for piece in "$mlabel" "$dlabel"; do
+            [ -n "$piece" ] && variant="${variant:+$variant — }$piece"
+        done
+        # Only the default mount with every groove belongs in the bulk zip.
+        if [ "$mask" -eq "$ALL_MASK" ] && [ -z "$msuffix" ]; then exclude=false; else exclude=true; fi
         echo "    → $file"
         if ! run_openscad "$OUTPUT_DIR/$file" "cad/body.scad" \
                     "${COMMON_DEFS[@]}" \
                     -D "enable_wifi_antennas=false" \
                     -D "$defn" \
+                    -D "board_mount=\"$mount\"" \
                     -D "body_part=\"back-bottom\"" \
                     -D "drawer_board=\"${board}\""; then
             echo "    ⚠ Warning: $file failed, continuing..."
             continue
         fi
         record_part "$g" "$id" "back-bottom" "Back Bottom" "$file" \
-            "$(jq -nc --arg b "$board" \
+            "$(jq -nc --arg b "$board" --arg m "$mount" \
                       --argjson d "$(dovetail_faces_json "$mask" "${FEMALE_FACES[@]}")" \
-                '{board:$b, dovetails:$d}')" \
+                '{board:$b, boardMount:$m, dovetails:$d}')" \
             "$variant" "$exclude"
+      done
     done
 
     # Back face — antennas x female dovetails x vent pattern.
@@ -582,10 +596,10 @@ if [ "$GENERATE_MANIFEST" = true ]; then
         "description": "Common parts for all configurations. The Face ships with the front circle traced across the pattern; take the plain variant if you prefer it uninterrupted." },
       { "id": "body-rock5b",
         "name": "Back: Rock5B+",
-        "description": "Back panels for Rock5B+ board. Pick one Back Face — base or WiFi antennas." },
+        "description": "Back panels for Rock5B+ board. Pick one Back Bottom — heat-set insert pockets, or pilot holes the screws thread into — and one Back Face — base or WiFi antennas." },
       { "id": "body-pironman",
         "name": "Back: RPi5 Pironman",
-        "description": "Back panels for Raspberry Pi 5 Pironman. Pick one Back Face — base or WiFi antennas." },
+        "description": "Back panels for Raspberry Pi 5 Pironman. Pick one Back Bottom — heat-set insert pockets, or pilot holes the screws thread into — and one Back Face — base or WiFi antennas." },
       { "id": "dovetails-shared",
         "name": "Intercase Dovetails (Shared)",
         "description": "Alternative Back Top halves for cases that do not present all three upward faces to a neighbour. Take the default from Body (Shared) unless you are tiling a wall." },
@@ -629,6 +643,8 @@ if [ "$GENERATE_MANIFEST" = true ]; then
         --arg    fdef "$DEFAULT_FEET_STYLE" \
         --argjson dust "$(printf '%s\n' "${DUST_SUPPORTS[@]}" | jq -R . | jq -sc .)" \
         --arg    ddef "$DEFAULT_DUST_SUPPORT" \
+        --argjson mounts "$(printf '%s\n' "${BOARD_MOUNTS[@]}" | jq -R . | jq -sc .)" \
+        --arg    mdef "$DEFAULT_BOARD_MOUNT" \
         --argjson male "$(printf '%s\n' "${MALE_FACES[@]}" | jq -R . | jq -sc .)" \
         --argjson female "$(printf '%s\n' "${FEMALE_FACES[@]}" | jq -R . | jq -sc .)" \
         '{
@@ -649,6 +665,10 @@ if [ "$GENERATE_MANIFEST" = true ]; then
            # What holds the filter fabric flat. Resolves the dust slot alone.
            dustSupport: { values: $dust, default: $ddef,
                           labels: { none: "None", veins: "Veins", voronoi: "Voronoi" } },
+           # What the board screws hold in. Resolves back-bottom, and picks the board-mount
+           # hardware: hardware[].boardMount names the mount an entry belongs to.
+           boardMount:  { values: $mounts, default: $mdef,
+                          labels: { insert: "Heat-set insert", pilot: "Pilot hole" } },
            faces: { male: $male, female: $female,
                     # bit i of either triple names a MATING PAIR under the hex tiling
                     mates: { top: "bottom", "top-right": "bottom-left", "top-left": "bottom-right",
@@ -767,7 +787,7 @@ if [ "$GENERATE_MANIFEST" = true ]; then
     }
     hw() { printf '%s' "$2" | tr ' ' '\n' | sed -n "s/^$1=//p"; }
 
-    INSERTS_BY_BOARD='{}'
+    HOLES_BY_BOARD='{}'
     HW_COMMON=""
     for board in rock5b+ rpi5_pironman; do
         echo_line="$(read_hardware "$board")"
@@ -775,8 +795,8 @@ if [ "$GENERATE_MANIFEST" = true ]; then
             echo "❌ Error: cad/hardware-export.scad emitted no hardware for $board"
             exit 1
         fi
-        INSERTS_BY_BOARD=$(printf '%s' "$INSERTS_BY_BOARD" \
-            | jq -c --arg b "$board" --argjson n "$(hw inserts "$echo_line")" '. + { ($b): $n }')
+        HOLES_BY_BOARD=$(printf '%s' "$HOLES_BY_BOARD" \
+            | jq -c --arg b "$board" --argjson n "$(hw boardHoles "$echo_line")" '. + { ($b): $n }')
         HW_COMMON="$echo_line"
     done
 
@@ -785,13 +805,15 @@ if [ "$GENERATE_MANIFEST" = true ]; then
         --argjson back  "$(hw backPanel "$HW_COMMON")" \
         --argjson fan   "$(hw fanScrews "$HW_COMMON")" \
         --argjson ant   "$(hw antennaPosts "$HW_COMMON")" \
-        --argjson ins   "$INSERTS_BY_BOARD" \
+        --argjson holes "$HOLES_BY_BOARD" \
         '[
           { id: "fan",        name: "Noctua NF-A9 PWM 92mm fan", perUnit: 1 },
           { id: "fan-screws", name: "Noctua fan screws, supplied with the fan — fan mount", perUnit: $fan },
           { id: "m4-50",      name: "M4×50 screw + M4 nut — joins the front sections to the back", perUnit: $stack },
           { id: "m3-10",      name: "M3×10 screw — back panel", perUnit: $back },
-          { id: "m2.5-insert", name: "M2.5 heat-set insert + M2.5 screw — board mount", perUnit: 0, perBoard: $ins },
+          # One entry per board mount: the configurator counts the one matching its choice.
+          { id: "m2.5-insert", name: "M2.5 heat-set insert + M2.5 screw — board mount", perUnit: 0, perBoard: $holes, boardMount: "insert" },
+          { id: "m2.5-screw",  name: "M2.5 screw — board mount; the standoff threads into the pilot hole", perUnit: 0, perBoard: $holes, boardMount: "pilot" },
           { id: "antenna",    name: "SMA antenna post + 8mm-AF nut", perUnit: 0, perAntennaUnit: $ant }
         ]')
 
@@ -805,7 +827,10 @@ if [ "$GENERATE_MANIFEST" = true ]; then
         --argjson hardware "$HARDWARE" \
         --slurpfile parts "$PARTS_NDJSON" \
         '{
-           # 6 adds axes.dustSupport as a REQUIRED axis, keyed by parts[].options.dustSupport:
+           # 7 adds axes.boardMount as a REQUIRED axis, keyed by parts[].options.boardMount,
+           # and hardware[].boardMount: an old page would take the first back-bottom it found
+           # and would count both the inserts and the bare screws.
+           # 6 added axes.dustSupport as a REQUIRED axis, keyed by parts[].options.dustSupport:
            # an old page would take the first dust part it found and could ship the wrong ring.
            # 5 added hardware[].perBoard: a page that ignored it would total the board
            # mount as zero, so an old page must refuse this manifest, not misread it.
@@ -813,7 +838,7 @@ if [ "$GENERATE_MANIFEST" = true ]; then
            # 3 added labelLimit as a REQUIRED key. The website refuses a manifest whose
            # version it does not know, so a stale cached page against a fresh manifest
            # reads as a version mismatch rather than as a missing-field TypeError.
-           schemaVersion: 6,
+           schemaVersion: 7,
            generated: $generated,
            commit: $commit,
            axes: $axes,

@@ -51,7 +51,11 @@ function App() {
           />
         </section>
 
-        <BuildSteps hardware={manifest.hardware} boards={manifest.axes.board} />
+        <BuildSteps
+          hardware={manifest.hardware}
+          boards={manifest.axes.board}
+          mounts={manifest.axes.boardMount}
+        />
 
         {/* The full parts list stays available for people who know exactly what they want,
             but it is no longer the way most visitors are expected to find a file. */}

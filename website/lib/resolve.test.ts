@@ -22,6 +22,7 @@ const config = (over: Partial<RackConfig> = {}): RackConfig => ({
   frontCircle: true,
   feetStyle: 'triangle',
   dustSupport: 'none',
+  boardMount: 'insert',
   ...over,
 });
 
@@ -37,10 +38,10 @@ const nameOf = (p: ResolvedPart): string =>
 
 const dustRows = (r: ReturnType<typeof resolveRack>) => r.parts.filter((p) => p.part === 'dust');
 
-describe('the fixture is a valid v6 manifest', () => {
+describe('the fixture is a valid v7 manifest', () => {
   it('declares the schema version the resolver expects', () => {
     expect(manifest.schemaVersion).toBe(SCHEMA_VERSION);
-    expect(manifest.schemaVersion).toBe(6);
+    expect(manifest.schemaVersion).toBe(7);
   });
 
   it('carries machine-readable options on every part', () => {
@@ -130,6 +131,27 @@ describe('resolving a single unit', () => {
     const r = resolveRack(manifest, config({ dustSupport: 'mesh' }));
     expect(dustRows(r)).toEqual([]);
     expect(r.missing).toEqual(['dust mesh']);
+  });
+
+  it('switches the back bottom with the board mount, keeping the dovetail code last', () => {
+    // A lone unit has no neighbour, hence no grooves: the "-none" code.
+    expect(fileFor(resolveRack(manifest, config()), 'back-bottom')).toBe('body-back-bottom-rock5b+-none.stl');
+    expect(fileFor(resolveRack(manifest, config({ boardMount: 'pilot' })), 'back-bottom')).toBe(
+      'body-back-bottom-rock5b+-pilot-none.stl',
+    );
+    const pair = resolveRack(
+      manifest,
+      config({ units: rack([0, 0], [1, 0, { board: 'rpi5_pironman' }]), boardMount: 'pilot' }),
+    );
+    const bottoms = pair.parts.filter((p) => p.part === 'back-bottom').map(nameOf);
+    expect(bottoms.length).toBeGreaterThan(0);
+    for (const f of bottoms) expect(f).toMatch(/^body-back-bottom-(rock5b\+|rpi5_pironman)-pilot(-[a-z-]+)?\.stl$/);
+  });
+
+  it('reports an unknown board mount as missing rather than shipping the insert part', () => {
+    const r = resolveRack(manifest, config({ boardMount: 'glue' }));
+    expect(r.parts.filter((p) => p.part === 'back-bottom')).toEqual([]);
+    expect(r.missing).toEqual(['back-bottom rock5b+ mount=glue none']);
   });
 
   it('switches the back panel with the board and the antennas', () => {
@@ -303,6 +325,19 @@ describe('hardware', () => {
     expect(inserts(rack([0, 0]))).toBe(4);
     expect(inserts(rack([0, 0, { board: 'rpi5_pironman' }]))).toBe(7);
     expect(inserts(rack([0, 0], [0, 1, { board: 'rpi5_pironman' }]))).toBe(11);
+  });
+
+  it('counts the board-mount hardware of the chosen mount only', () => {
+    const names = (boardMount: string) =>
+      resolveRack(manifest, config({ units: rack([0, 0], [0, 1, { board: 'rpi5_pironman' }]), boardMount }))
+        .hardware.filter((h) => h.name.startsWith('M2.5'));
+    expect(names('insert')).toEqual([
+      { name: 'M2.5 heat-set insert + M2.5 screw — board mount', quantity: 11 },
+    ]);
+    // Same holes, same count: only what goes in them changes.
+    expect(names('pilot')).toEqual([
+      { name: 'M2.5 screw — board mount; the standoff threads into the pilot hole', quantity: 11 },
+    ]);
   });
 
   it('never offers M3-16, which the CAD does not use', () => {

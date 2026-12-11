@@ -32,6 +32,8 @@ export interface RackConfig {
   feetStyle: string;
   /** What holds the dust filter's fabric. Rack-wide, like the vent pattern. */
   dustSupport: string;
+  /** What the board screws hold in. Rack-wide: one way of building, not a per-unit look. */
+  boardMount: string;
 }
 
 /**
@@ -189,9 +191,12 @@ export function unitParts(
       found: findPart(
         manifest,
         'back-bottom',
-        (p) => p.options.board === unit.board && sameSet(p.options.dovetails, d.female),
+        (p) =>
+          p.options.board === unit.board &&
+          p.options.boardMount === config.boardMount &&
+          sameSet(p.options.dovetails, d.female),
       ),
-      describe: `back-bottom ${unit.board} ${faceList(d.female)}`,
+      describe: `back-bottom ${unit.board} mount=${config.boardMount} ${faceList(d.female)}`,
       note: `grooves ${faceList(d.female)}`,
     },
     {
@@ -340,6 +345,7 @@ export function resolveRack(manifest: Manifest, config: RackConfig): ResolvedRac
   const antennaUnits = [...config.units.values()].filter((u) => u.antennas).length;
 
   const hardware = manifest.hardware
+    .filter((h) => h.boardMount === undefined || h.boardMount === config.boardMount)
     .map((h) => ({
       name: h.name,
       quantity:

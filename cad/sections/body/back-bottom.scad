@@ -157,15 +157,15 @@ module sectionBackBottom() {
       cube([snap_width + 2, 1.5, 1.5]);
     }
 
-    // Insert pockets, at the top of each support. Shares sbcSupportTopZ with the
-    // bosses themselves so the two cannot drift apart; rides EPS low so a pocket
-    // always breaks through instead of leaving a skin.
+    // Board-mount holes (insert pocket or pilot, per board_mount), at the top of each
+    // support. Shares sbcSupportTopZ with the bosses themselves so the two cannot drift
+    // apart; rides EPS low so a hole always breaks through instead of leaving a skin.
     inSectionFrame(-EPS)
       onBoard()
         for (hole = get_sbcMountingHoles(board)) {
           translate([hole[0], hole[1],
                      sbcSupportTopZ(hole, bcz, wall_thickness, support_mandatory_standoff_height)])
-          insert_hole_mask("M2.5");
+          boardMountHoleMask(board_mount);
         }
 
     // Female

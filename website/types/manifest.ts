@@ -18,7 +18,10 @@
 // v5 added `hardware[].perBoard`: a page ignoring it would total the board mount as zero.
 // v6 added the required `axes.dustSupport`, which the dust slot resolves against: a page
 // ignoring it would take the first dust part it found and could ship the wrong ring.
-export const SCHEMA_VERSION = 6;
+// v7 added the required `axes.boardMount`, which back-bottom resolves against, and
+// `hardware[].boardMount`: a page ignoring them would ship whichever back-bottom it found
+// first and count both the inserts and the bare screws.
+export const SCHEMA_VERSION = 7;
 
 export type Board = string;
 export type VentPattern = string;
@@ -55,6 +58,7 @@ export interface PartOptions {
   dovetails?: Face[];
   feetStyle?: string;
   dustSupport?: string;
+  boardMount?: string;
 }
 
 export interface Part {
@@ -92,6 +96,8 @@ export interface Axes {
   feetStyle: { values: string[]; default: string; labels: Record<string, string> };
   /** What holds the filter fabric flat across the dust ring's window. Dust slot only. */
   dustSupport: { values: string[]; default: string; labels: Record<string, string> };
+  /** What the board screws hold in: a heat-set insert or a pilot hole. Back Bottom only. */
+  boardMount: { values: string[]; default: string; labels: Record<string, string> };
   faces: { male: MaleFace[]; female: FemaleFace[]; mates: Record<Face, Face> };
 }
 
@@ -145,6 +151,8 @@ export interface Fastener {
   perAntennaUnit?: number;
   /** Per unit of that board, on top of perUnit. Counted by cad/hardware-export.scad. */
   perBoard?: Record<string, number>;
+  /** Counted only when the rack's board mount is this one. Absent: counted for every mount. */
+  boardMount?: string;
 }
 
 export interface PartGroup {

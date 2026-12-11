@@ -40,6 +40,7 @@ npm run dev             # Dev server
 ./scripts/test-dust-support.sh     # Dust filter fabric ribs: one body, exact openings, depth, label untouched (requires OpenSCAD)
 ./scripts/test-feet-fit.sh         # Feet reach the floor and slide onto the bottom groove, every style (requires OpenSCAD)
 ./scripts/test-back-brackets.sh    # back-top and back-bottom rear brackets end flush at back_depth (requires OpenSCAD)
+./scripts/test-board-mount.sh      # Board mount: insert pocket vs pilot hole size, depth, every hole switched (requires OpenSCAD)
 ./scripts/test-mesh-guide.sh       # Fabric cutting guide: line fits the measured glue pocket, one body, bridges hold the island (requires OpenSCAD)
 ./scripts/test-glue-support.sh     # Glue support: clear of the glue on every flat, top under the pocket floor, lip fits the chamfer (requires OpenSCAD)
 ```

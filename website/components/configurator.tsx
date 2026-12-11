@@ -158,11 +158,14 @@ export function Configurator({ manifest, baseUrl, onOpenTools }: ConfiguratorPro
       : null;
     const feetDefault = axes.feetStyle.default;
     const dustDefault = axes.dustSupport.default;
+    const mountDefault = axes.boardMount.default;
     if (fromUrl && axes.ventPattern.values.includes(fromUrl.vent)) {
       const feet = fromUrl.feet && axes.feetStyle.values.includes(fromUrl.feet) ? fromUrl.feet : feetDefault;
       const dust =
         fromUrl.dust && axes.dustSupport.values.includes(fromUrl.dust) ? fromUrl.dust : dustDefault;
-      return { ...fromUrl, feet, dust };
+      const mount =
+        fromUrl.mount && axes.boardMount.values.includes(fromUrl.mount) ? fromUrl.mount : mountDefault;
+      return { ...fromUrl, feet, dust, mount };
     }
     return {
       units: new Map<CellKey, Unit>(
@@ -175,6 +178,7 @@ export function Configurator({ manifest, baseUrl, onOpenTools }: ConfiguratorPro
       circle: true,
       feet: feetDefault,
       dust: dustDefault,
+      mount: mountDefault,
     };
   }, [axes]);
 
@@ -183,6 +187,7 @@ export function Configurator({ manifest, baseUrl, onOpenTools }: ConfiguratorPro
   const [circle, setCircle] = useState(initial.circle);
   const [feet, setFeet] = useState(initial.feet);
   const [dust, setDust] = useState(initial.dust);
+  const [mount, setMount] = useState(initial.mount);
   const [selected, setSelected] = useState<CellKey>(() => [...initial.units.keys()][0]);
 
   // Memoised because it is an object literal: recreating it every render would defeat the
@@ -199,8 +204,9 @@ export function Configurator({ manifest, baseUrl, onOpenTools }: ConfiguratorPro
         frontCircle: circle,
         feetStyle: feet,
         dustSupport: dust,
+        boardMount: mount,
       }),
-    [manifest, units, vent, circle, feet, dust],
+    [manifest, units, vent, circle, feet, dust, mount],
   );
   const preview = useMemo(
     () => layoutRack(manifest, {
@@ -209,8 +215,9 @@ export function Configurator({ manifest, baseUrl, onOpenTools }: ConfiguratorPro
         frontCircle: circle,
         feetStyle: feet,
         dustSupport: dust,
+        boardMount: mount,
       }),
-    [manifest, units, vent, circle, feet, dust],
+    [manifest, units, vent, circle, feet, dust, mount],
   );
   const labels = useMemo(() => unitLabels(units, pitch), [units, pitch]);
 
@@ -267,10 +274,10 @@ export function Configurator({ manifest, baseUrl, onOpenTools }: ConfiguratorPro
   );
 
   const copyLink = useCallback(() => {
-    const url = `${window.location.origin}${window.location.pathname}#b=${encodeState(units, vent, circle, feet, dust)}`;
+    const url = `${window.location.origin}${window.location.pathname}#b=${encodeState(units, vent, circle, feet, dust, mount)}`;
     window.history.replaceState(null, '', url);
     void navigator.clipboard?.writeText(url);
-  }, [units, vent, circle, feet, dust]);
+  }, [units, vent, circle, feet, dust, mount]);
 
   const d = derived.get(selected);
 
@@ -460,6 +467,30 @@ export function Configurator({ manifest, baseUrl, onOpenTools }: ConfiguratorPro
               }))}
               onChange={setFeet}
             />
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-zinc-800 bg-zinc-900/60">
+          <div className="flex flex-wrap items-baseline gap-3 border-b border-zinc-800 px-5 py-4">
+            <h2 className="text-sm font-semibold text-zinc-100">4 · Assembly</h2>
+            <p className="ml-auto text-xs text-zinc-500">Applies to every unit</p>
+          </div>
+          <div className="space-y-4 p-5">
+            <Segmented
+              label="Board mount"
+              hint="Back Bottom supports"
+              value={mount}
+              options={axes.boardMount.values.map((m) => ({
+                value: m,
+                label: axes.boardMount.labels[m] ?? m,
+              }))}
+              onChange={setMount}
+            />
+            <p className="border-l-2 border-amber-700/60 pl-3 text-xs leading-relaxed text-zinc-500">
+              A heat-set insert holds best but has to be pressed in square with a hot iron. A
+              pilot hole needs no tool: the standoff's M2.5 thread cuts its own into the print,
+              which is enough for a board mounted once.
+            </p>
           </div>
         </div>
       </div>

@@ -26,6 +26,8 @@ interface UrlState {
   f?: string;
   /** Dust filter support. Absent from links shared before it existed; older pages ignore it. */
   d?: string;
+  /** Board mount. Absent from links shared before it existed; older pages ignore it. */
+  m?: string;
 }
 
 export interface DecodedState {
@@ -36,6 +38,8 @@ export interface DecodedState {
   feet?: string;
   /** Unvalidated against the manifest -- the caller checks it against axes.dustSupport. */
   dust?: string;
+  /** Unvalidated against the manifest -- the caller checks it against axes.boardMount. */
+  mount?: string;
 }
 
 export function encodeState(
@@ -44,6 +48,7 @@ export function encodeState(
   circle: boolean,
   feet: string,
   dust: string,
+  mount: string,
 ): string {
   const state: UrlState = {
     u: [...units.entries()].map(([k, unit]) => {
@@ -59,6 +64,7 @@ export function encodeState(
     c: circle ? 1 : 0,
     f: feet,
     d: dust,
+    m: mount,
   };
   return btoa(JSON.stringify(state)).replace(/=+$/, '');
 }
@@ -91,6 +97,7 @@ export function decodeState(hash: string): DecodedState | null {
       circle: s.c === 1,
       feet: typeof s.f === 'string' ? s.f : undefined,
       dust: typeof s.d === 'string' ? s.d : undefined,
+      mount: typeof s.m === 'string' ? s.m : undefined,
     };
   } catch {
     return null;

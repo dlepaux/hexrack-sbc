@@ -29,6 +29,7 @@ echo(str("HEXRACK_HARDWARE",
          // M3 from the back face into the back halves, on the same pattern
          " backPanel=",    len(frontface_mounting_positions(body_height)),
          " fanScrews=",    len(fan_mounting_positions()),
-         // One heat-set insert per supported board hole, adapter holes included
-         " inserts=",      len(get_sbcMountingHoles(drawer_board)),
+         // One board-mount hole per supported board hole, adapter holes included: an
+         // insert and a screw each under board_mount="insert", a screw alone under "pilot"
+         " boardHoles=",   len(get_sbcMountingHoles(drawer_board)),
          " antennaPosts=", len(antenna_sides)));

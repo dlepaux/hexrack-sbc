@@ -447,6 +447,22 @@ support_base_diameter_ratio = 3.0;      // Bottom/top diameter ratio
 support_taper_power = 0.6;              // Taper curve strength
 support_layers = 20;                    // Layers for smooth taper
 
+// What the board's M2.5 standoffs thread into at the support tops (the board screws
+// then go into the standoffs).
+//   "insert" - A Ruthex M2.5 heat-set insert pocket (default, so body-back-bottom-*.stl
+//              keeps meaning the part it always was). Strongest, but pressing four to
+//              seven inserts square into small bosses is slow and easy to botch.
+//   "pilot"  - A plain hole the standoff's male end cuts its own thread in, as
+//              pi5-runners does. Drawn 5% under the nominal 2.5mm so the cut thread
+//              grips; the board is mounted once, so the weaker printed thread is enough.
+// The pilot hole is as deep as the insert pocket, so the bosses need no extra height and
+// anything that threads into an insert threads into the pilot without bottoming out.
+board_mounts = ["insert", "pilot"];
+board_mount  = "insert";
+board_mount_thread       = 2.5;    // M2.5
+board_mount_pilot_factor = 0.95;   // of the nominal thread diameter
+board_mount_pilot_d      = board_mount_thread * board_mount_pilot_factor;   // 2.375
+
 // ============================================================================
 // Dovetails
 // ============================================================================

@@ -22,6 +22,7 @@ const config = (over: Partial<RackConfig> = {}): RackConfig => ({
   frontCircle: true,
   feetStyle: 'triangle',
   dustSupport: 'none',
+  boardMount: 'insert',
   ...over,
 });
 
@@ -32,6 +33,7 @@ describe('layoutRack', () => {
       units: rack([0, 0], [0, 1], [1, 0, { antennas: true }], [-1, 1, { board: 'rpi5_pironman' }]),
       ventPattern: 'gyroid',
       dustSupport: 'voronoi',
+      boardMount: 'pilot',
     });
     const placed = new Map<string, number>();
     for (const p of layoutRack(manifest, c).placements) placed.set(p.file, (placed.get(p.file) ?? 0) + 1);

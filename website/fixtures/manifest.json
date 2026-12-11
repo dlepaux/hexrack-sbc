@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "generated": "2026-09-02T06:42:48Z",
   "commit": "5fb54cd",
   "axes": {
@@ -93,6 +93,17 @@
         "none": "None",
         "veins": "Veins",
         "voronoi": "Voronoi"
+      }
+    },
+    "boardMount": {
+      "values": [
+        "insert",
+        "pilot"
+      ],
+      "default": "insert",
+      "labels": {
+        "insert": "Heat-set insert",
+        "pilot": "Pilot hole"
       }
     }
   },
@@ -213,7 +224,18 @@
       "perBoard": {
         "rock5b+": 4,
         "rpi5_pironman": 7
-      }
+      },
+      "boardMount": "insert"
+    },
+    {
+      "id": "m2.5-screw",
+      "name": "M2.5 screw \u2014 board mount; the standoff threads into the pilot hole",
+      "perUnit": 0,
+      "perBoard": {
+        "rock5b+": 4,
+        "rpi5_pironman": 7
+      },
+      "boardMount": "pilot"
     },
     {
       "id": "antenna",
@@ -691,6 +713,7 @@
       "file": "body-back-bottom-rock5b+.stl",
       "options": {
         "board": "rock5b+",
+        "boardMount": "insert",
         "dovetails": [
           "bottom",
           "bottom-left",
@@ -707,6 +730,7 @@
       "file": "body-back-bottom-rock5b+-none.stl",
       "options": {
         "board": "rock5b+",
+        "boardMount": "insert",
         "dovetails": []
       },
       "bytes": 100084,
@@ -721,6 +745,7 @@
       "file": "body-back-bottom-rock5b+-b.stl",
       "options": {
         "board": "rock5b+",
+        "boardMount": "insert",
         "dovetails": [
           "bottom"
         ]
@@ -737,6 +762,7 @@
       "file": "body-back-bottom-rock5b+-bl.stl",
       "options": {
         "board": "rock5b+",
+        "boardMount": "insert",
         "dovetails": [
           "bottom-left"
         ]
@@ -753,6 +779,7 @@
       "file": "body-back-bottom-rock5b+-b-bl.stl",
       "options": {
         "board": "rock5b+",
+        "boardMount": "insert",
         "dovetails": [
           "bottom",
           "bottom-left"
@@ -770,6 +797,7 @@
       "file": "body-back-bottom-rock5b+-br.stl",
       "options": {
         "board": "rock5b+",
+        "boardMount": "insert",
         "dovetails": [
           "bottom-right"
         ]
@@ -786,6 +814,7 @@
       "file": "body-back-bottom-rock5b+-b-br.stl",
       "options": {
         "board": "rock5b+",
+        "boardMount": "insert",
         "dovetails": [
           "bottom",
           "bottom-right"
@@ -803,6 +832,7 @@
       "file": "body-back-bottom-rock5b+-bl-br.stl",
       "options": {
         "board": "rock5b+",
+        "boardMount": "insert",
         "dovetails": [
           "bottom-left",
           "bottom-right"
@@ -1700,6 +1730,7 @@
       "file": "body-back-bottom-rpi5_pironman.stl",
       "options": {
         "board": "rpi5_pironman",
+        "boardMount": "insert",
         "dovetails": [
           "bottom",
           "bottom-left",
@@ -1716,6 +1747,7 @@
       "file": "body-back-bottom-rpi5_pironman-none.stl",
       "options": {
         "board": "rpi5_pironman",
+        "boardMount": "insert",
         "dovetails": []
       },
       "bytes": 174484,
@@ -1730,6 +1762,7 @@
       "file": "body-back-bottom-rpi5_pironman-b.stl",
       "options": {
         "board": "rpi5_pironman",
+        "boardMount": "insert",
         "dovetails": [
           "bottom"
         ]
@@ -1746,6 +1779,7 @@
       "file": "body-back-bottom-rpi5_pironman-bl.stl",
       "options": {
         "board": "rpi5_pironman",
+        "boardMount": "insert",
         "dovetails": [
           "bottom-left"
         ]
@@ -1762,6 +1796,7 @@
       "file": "body-back-bottom-rpi5_pironman-b-bl.stl",
       "options": {
         "board": "rpi5_pironman",
+        "boardMount": "insert",
         "dovetails": [
           "bottom",
           "bottom-left"
@@ -1779,6 +1814,7 @@
       "file": "body-back-bottom-rpi5_pironman-br.stl",
       "options": {
         "board": "rpi5_pironman",
+        "boardMount": "insert",
         "dovetails": [
           "bottom-right"
         ]
@@ -1795,6 +1831,7 @@
       "file": "body-back-bottom-rpi5_pironman-b-br.stl",
       "options": {
         "board": "rpi5_pironman",
+        "boardMount": "insert",
         "dovetails": [
           "bottom",
           "bottom-right"
@@ -1812,6 +1849,7 @@
       "file": "body-back-bottom-rpi5_pironman-bl-br.stl",
       "options": {
         "board": "rpi5_pironman",
+        "boardMount": "insert",
         "dovetails": [
           "bottom-left",
           "bottom-right"
@@ -1820,6 +1858,284 @@
       "bytes": 178484,
       "triangles": 3568,
       "variant": "Dovetails (match Back Face): bottom-left + bottom-right",
+      "excludeFromDownloadAll": true
+    },
+    {
+      "id": "back-bottom-rock5b-pilot",
+      "part": "back-bottom",
+      "name": "Back Bottom",
+      "file": "body-back-bottom-rock5b+-pilot.stl",
+      "options": {
+        "board": "rock5b+",
+        "boardMount": "pilot",
+        "dovetails": [
+          "bottom",
+          "bottom-left",
+          "bottom-right"
+        ]
+      },
+      "bytes": 104884,
+      "triangles": 2096,
+      "variant": "Board mount: pilot hole",
+      "excludeFromDownloadAll": true
+    },
+    {
+      "id": "back-bottom-rock5b-pilot-none",
+      "part": "back-bottom",
+      "name": "Back Bottom",
+      "file": "body-back-bottom-rock5b+-pilot-none.stl",
+      "options": {
+        "board": "rock5b+",
+        "boardMount": "pilot",
+        "dovetails": []
+      },
+      "bytes": 100084,
+      "triangles": 2000,
+      "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): No dovetails",
+      "excludeFromDownloadAll": true
+    },
+    {
+      "id": "back-bottom-rock5b-pilot-b",
+      "part": "back-bottom",
+      "name": "Back Bottom",
+      "file": "body-back-bottom-rock5b+-pilot-b.stl",
+      "options": {
+        "board": "rock5b+",
+        "boardMount": "pilot",
+        "dovetails": [
+          "bottom"
+        ]
+      },
+      "bytes": 101284,
+      "triangles": 2024,
+      "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): bottom",
+      "excludeFromDownloadAll": true
+    },
+    {
+      "id": "back-bottom-rock5b-pilot-bl",
+      "part": "back-bottom",
+      "name": "Back Bottom",
+      "file": "body-back-bottom-rock5b+-pilot-bl.stl",
+      "options": {
+        "board": "rock5b+",
+        "boardMount": "pilot",
+        "dovetails": [
+          "bottom-left"
+        ]
+      },
+      "bytes": 102184,
+      "triangles": 2042,
+      "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): bottom-left",
+      "excludeFromDownloadAll": true
+    },
+    {
+      "id": "back-bottom-rock5b-pilot-b-bl",
+      "part": "back-bottom",
+      "name": "Back Bottom",
+      "file": "body-back-bottom-rock5b+-pilot-b-bl.stl",
+      "options": {
+        "board": "rock5b+",
+        "boardMount": "pilot",
+        "dovetails": [
+          "bottom",
+          "bottom-left"
+        ]
+      },
+      "bytes": 103384,
+      "triangles": 2066,
+      "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): bottom + bottom-left",
+      "excludeFromDownloadAll": true
+    },
+    {
+      "id": "back-bottom-rock5b-pilot-br",
+      "part": "back-bottom",
+      "name": "Back Bottom",
+      "file": "body-back-bottom-rock5b+-pilot-br.stl",
+      "options": {
+        "board": "rock5b+",
+        "boardMount": "pilot",
+        "dovetails": [
+          "bottom-right"
+        ]
+      },
+      "bytes": 101584,
+      "triangles": 2030,
+      "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): bottom-right",
+      "excludeFromDownloadAll": true
+    },
+    {
+      "id": "back-bottom-rock5b-pilot-b-br",
+      "part": "back-bottom",
+      "name": "Back Bottom",
+      "file": "body-back-bottom-rock5b+-pilot-b-br.stl",
+      "options": {
+        "board": "rock5b+",
+        "boardMount": "pilot",
+        "dovetails": [
+          "bottom",
+          "bottom-right"
+        ]
+      },
+      "bytes": 102784,
+      "triangles": 2054,
+      "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): bottom + bottom-right",
+      "excludeFromDownloadAll": true
+    },
+    {
+      "id": "back-bottom-rock5b-pilot-bl-br",
+      "part": "back-bottom",
+      "name": "Back Bottom",
+      "file": "body-back-bottom-rock5b+-pilot-bl-br.stl",
+      "options": {
+        "board": "rock5b+",
+        "boardMount": "pilot",
+        "dovetails": [
+          "bottom-left",
+          "bottom-right"
+        ]
+      },
+      "bytes": 103684,
+      "triangles": 2072,
+      "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): bottom-left + bottom-right",
+      "excludeFromDownloadAll": true
+    },
+    {
+      "id": "back-bottom-pironman-pilot",
+      "part": "back-bottom",
+      "name": "Back Bottom",
+      "file": "body-back-bottom-rpi5_pironman-pilot.stl",
+      "options": {
+        "board": "rpi5_pironman",
+        "boardMount": "pilot",
+        "dovetails": [
+          "bottom",
+          "bottom-left",
+          "bottom-right"
+        ]
+      },
+      "bytes": 179684,
+      "triangles": 3592,
+      "variant": "Board mount: pilot hole",
+      "excludeFromDownloadAll": true
+    },
+    {
+      "id": "back-bottom-pironman-pilot-none",
+      "part": "back-bottom",
+      "name": "Back Bottom",
+      "file": "body-back-bottom-rpi5_pironman-pilot-none.stl",
+      "options": {
+        "board": "rpi5_pironman",
+        "boardMount": "pilot",
+        "dovetails": []
+      },
+      "bytes": 174484,
+      "triangles": 3488,
+      "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): No dovetails",
+      "excludeFromDownloadAll": true
+    },
+    {
+      "id": "back-bottom-pironman-pilot-b",
+      "part": "back-bottom",
+      "name": "Back Bottom",
+      "file": "body-back-bottom-rpi5_pironman-pilot-b.stl",
+      "options": {
+        "board": "rpi5_pironman",
+        "boardMount": "pilot",
+        "dovetails": [
+          "bottom"
+        ]
+      },
+      "bytes": 175684,
+      "triangles": 3512,
+      "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): bottom",
+      "excludeFromDownloadAll": true
+    },
+    {
+      "id": "back-bottom-pironman-pilot-bl",
+      "part": "back-bottom",
+      "name": "Back Bottom",
+      "file": "body-back-bottom-rpi5_pironman-pilot-bl.stl",
+      "options": {
+        "board": "rpi5_pironman",
+        "boardMount": "pilot",
+        "dovetails": [
+          "bottom-left"
+        ]
+      },
+      "bytes": 176284,
+      "triangles": 3524,
+      "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): bottom-left",
+      "excludeFromDownloadAll": true
+    },
+    {
+      "id": "back-bottom-pironman-pilot-b-bl",
+      "part": "back-bottom",
+      "name": "Back Bottom",
+      "file": "body-back-bottom-rpi5_pironman-pilot-b-bl.stl",
+      "options": {
+        "board": "rpi5_pironman",
+        "boardMount": "pilot",
+        "dovetails": [
+          "bottom",
+          "bottom-left"
+        ]
+      },
+      "bytes": 177484,
+      "triangles": 3548,
+      "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): bottom + bottom-left",
+      "excludeFromDownloadAll": true
+    },
+    {
+      "id": "back-bottom-pironman-pilot-br",
+      "part": "back-bottom",
+      "name": "Back Bottom",
+      "file": "body-back-bottom-rpi5_pironman-pilot-br.stl",
+      "options": {
+        "board": "rpi5_pironman",
+        "boardMount": "pilot",
+        "dovetails": [
+          "bottom-right"
+        ]
+      },
+      "bytes": 176684,
+      "triangles": 3532,
+      "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): bottom-right",
+      "excludeFromDownloadAll": true
+    },
+    {
+      "id": "back-bottom-pironman-pilot-b-br",
+      "part": "back-bottom",
+      "name": "Back Bottom",
+      "file": "body-back-bottom-rpi5_pironman-pilot-b-br.stl",
+      "options": {
+        "board": "rpi5_pironman",
+        "boardMount": "pilot",
+        "dovetails": [
+          "bottom",
+          "bottom-right"
+        ]
+      },
+      "bytes": 177884,
+      "triangles": 3556,
+      "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): bottom + bottom-right",
+      "excludeFromDownloadAll": true
+    },
+    {
+      "id": "back-bottom-pironman-pilot-bl-br",
+      "part": "back-bottom",
+      "name": "Back Bottom",
+      "file": "body-back-bottom-rpi5_pironman-pilot-bl-br.stl",
+      "options": {
+        "board": "rpi5_pironman",
+        "boardMount": "pilot",
+        "dovetails": [
+          "bottom-left",
+          "bottom-right"
+        ]
+      },
+      "bytes": 178484,
+      "triangles": 3568,
+      "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): bottom-left + bottom-right",
       "excludeFromDownloadAll": true
     },
     {
@@ -3096,7 +3412,7 @@
     {
       "id": "body-rock5b",
       "name": "Back: Rock5B+",
-      "description": "Back panels for Rock5B+ board. Pick one Back Face \u2014 base or WiFi antennas.",
+      "description": "Back panels for Rock5B+ board. Pick one Back Bottom \u2014 heat-set insert pockets, or pilot holes the screws thread into \u2014 and one Back Face \u2014 base or WiFi antennas.",
       "parts": [
         {
           "id": "back-bottom-rock5b",
@@ -3105,6 +3421,7 @@
           "file": "body-back-bottom-rock5b+.stl",
           "options": {
             "board": "rock5b+",
+            "boardMount": "insert",
             "dovetails": [
               "bottom",
               "bottom-left",
@@ -3113,6 +3430,25 @@
           },
           "bytes": 104884,
           "triangles": 2096
+        },
+        {
+          "id": "back-bottom-rock5b-pilot",
+          "part": "back-bottom",
+          "name": "Back Bottom",
+          "file": "body-back-bottom-rock5b+-pilot.stl",
+          "options": {
+            "board": "rock5b+",
+            "boardMount": "pilot",
+            "dovetails": [
+              "bottom",
+              "bottom-left",
+              "bottom-right"
+            ]
+          },
+          "bytes": 104884,
+          "triangles": 2096,
+          "variant": "Board mount: pilot hole",
+          "excludeFromDownloadAll": true
         },
         {
           "id": "back-face-rock5b",
@@ -3237,7 +3573,7 @@
     {
       "id": "body-pironman",
       "name": "Back: RPi5 Pironman",
-      "description": "Back panels for Raspberry Pi 5 Pironman. Pick one Back Face \u2014 base or WiFi antennas.",
+      "description": "Back panels for Raspberry Pi 5 Pironman. Pick one Back Bottom \u2014 heat-set insert pockets, or pilot holes the screws thread into \u2014 and one Back Face \u2014 base or WiFi antennas.",
       "parts": [
         {
           "id": "back-bottom-pironman",
@@ -3246,6 +3582,7 @@
           "file": "body-back-bottom-rpi5_pironman.stl",
           "options": {
             "board": "rpi5_pironman",
+            "boardMount": "insert",
             "dovetails": [
               "bottom",
               "bottom-left",
@@ -3254,6 +3591,25 @@
           },
           "bytes": 179684,
           "triangles": 3592
+        },
+        {
+          "id": "back-bottom-pironman-pilot",
+          "part": "back-bottom",
+          "name": "Back Bottom",
+          "file": "body-back-bottom-rpi5_pironman-pilot.stl",
+          "options": {
+            "board": "rpi5_pironman",
+            "boardMount": "pilot",
+            "dovetails": [
+              "bottom",
+              "bottom-left",
+              "bottom-right"
+            ]
+          },
+          "bytes": 179684,
+          "triangles": 3592,
+          "variant": "Board mount: pilot hole",
+          "excludeFromDownloadAll": true
         },
         {
           "id": "back-face-pironman",
@@ -3500,6 +3856,7 @@
           "file": "body-back-bottom-rock5b+-none.stl",
           "options": {
             "board": "rock5b+",
+            "boardMount": "insert",
             "dovetails": []
           },
           "bytes": 100084,
@@ -3514,6 +3871,7 @@
           "file": "body-back-bottom-rock5b+-b.stl",
           "options": {
             "board": "rock5b+",
+            "boardMount": "insert",
             "dovetails": [
               "bottom"
             ]
@@ -3530,6 +3888,7 @@
           "file": "body-back-bottom-rock5b+-bl.stl",
           "options": {
             "board": "rock5b+",
+            "boardMount": "insert",
             "dovetails": [
               "bottom-left"
             ]
@@ -3546,6 +3905,7 @@
           "file": "body-back-bottom-rock5b+-b-bl.stl",
           "options": {
             "board": "rock5b+",
+            "boardMount": "insert",
             "dovetails": [
               "bottom",
               "bottom-left"
@@ -3563,6 +3923,7 @@
           "file": "body-back-bottom-rock5b+-br.stl",
           "options": {
             "board": "rock5b+",
+            "boardMount": "insert",
             "dovetails": [
               "bottom-right"
             ]
@@ -3579,6 +3940,7 @@
           "file": "body-back-bottom-rock5b+-b-br.stl",
           "options": {
             "board": "rock5b+",
+            "boardMount": "insert",
             "dovetails": [
               "bottom",
               "bottom-right"
@@ -3596,6 +3958,7 @@
           "file": "body-back-bottom-rock5b+-bl-br.stl",
           "options": {
             "board": "rock5b+",
+            "boardMount": "insert",
             "dovetails": [
               "bottom-left",
               "bottom-right"
@@ -3604,6 +3967,126 @@
           "bytes": 103684,
           "triangles": 2072,
           "variant": "Dovetails (match Back Face): bottom-left + bottom-right",
+          "excludeFromDownloadAll": true
+        },
+        {
+          "id": "back-bottom-rock5b-pilot-none",
+          "part": "back-bottom",
+          "name": "Back Bottom",
+          "file": "body-back-bottom-rock5b+-pilot-none.stl",
+          "options": {
+            "board": "rock5b+",
+            "boardMount": "pilot",
+            "dovetails": []
+          },
+          "bytes": 100084,
+          "triangles": 2000,
+          "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): No dovetails",
+          "excludeFromDownloadAll": true
+        },
+        {
+          "id": "back-bottom-rock5b-pilot-b",
+          "part": "back-bottom",
+          "name": "Back Bottom",
+          "file": "body-back-bottom-rock5b+-pilot-b.stl",
+          "options": {
+            "board": "rock5b+",
+            "boardMount": "pilot",
+            "dovetails": [
+              "bottom"
+            ]
+          },
+          "bytes": 101284,
+          "triangles": 2024,
+          "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): bottom",
+          "excludeFromDownloadAll": true
+        },
+        {
+          "id": "back-bottom-rock5b-pilot-bl",
+          "part": "back-bottom",
+          "name": "Back Bottom",
+          "file": "body-back-bottom-rock5b+-pilot-bl.stl",
+          "options": {
+            "board": "rock5b+",
+            "boardMount": "pilot",
+            "dovetails": [
+              "bottom-left"
+            ]
+          },
+          "bytes": 102184,
+          "triangles": 2042,
+          "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): bottom-left",
+          "excludeFromDownloadAll": true
+        },
+        {
+          "id": "back-bottom-rock5b-pilot-b-bl",
+          "part": "back-bottom",
+          "name": "Back Bottom",
+          "file": "body-back-bottom-rock5b+-pilot-b-bl.stl",
+          "options": {
+            "board": "rock5b+",
+            "boardMount": "pilot",
+            "dovetails": [
+              "bottom",
+              "bottom-left"
+            ]
+          },
+          "bytes": 103384,
+          "triangles": 2066,
+          "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): bottom + bottom-left",
+          "excludeFromDownloadAll": true
+        },
+        {
+          "id": "back-bottom-rock5b-pilot-br",
+          "part": "back-bottom",
+          "name": "Back Bottom",
+          "file": "body-back-bottom-rock5b+-pilot-br.stl",
+          "options": {
+            "board": "rock5b+",
+            "boardMount": "pilot",
+            "dovetails": [
+              "bottom-right"
+            ]
+          },
+          "bytes": 101584,
+          "triangles": 2030,
+          "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): bottom-right",
+          "excludeFromDownloadAll": true
+        },
+        {
+          "id": "back-bottom-rock5b-pilot-b-br",
+          "part": "back-bottom",
+          "name": "Back Bottom",
+          "file": "body-back-bottom-rock5b+-pilot-b-br.stl",
+          "options": {
+            "board": "rock5b+",
+            "boardMount": "pilot",
+            "dovetails": [
+              "bottom",
+              "bottom-right"
+            ]
+          },
+          "bytes": 102784,
+          "triangles": 2054,
+          "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): bottom + bottom-right",
+          "excludeFromDownloadAll": true
+        },
+        {
+          "id": "back-bottom-rock5b-pilot-bl-br",
+          "part": "back-bottom",
+          "name": "Back Bottom",
+          "file": "body-back-bottom-rock5b+-pilot-bl-br.stl",
+          "options": {
+            "board": "rock5b+",
+            "boardMount": "pilot",
+            "dovetails": [
+              "bottom-left",
+              "bottom-right"
+            ]
+          },
+          "bytes": 103684,
+          "triangles": 2072,
+          "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): bottom-left + bottom-right",
           "excludeFromDownloadAll": true
         },
         {
@@ -4382,6 +4865,7 @@
           "file": "body-back-bottom-rpi5_pironman-none.stl",
           "options": {
             "board": "rpi5_pironman",
+            "boardMount": "insert",
             "dovetails": []
           },
           "bytes": 174484,
@@ -4396,6 +4880,7 @@
           "file": "body-back-bottom-rpi5_pironman-b.stl",
           "options": {
             "board": "rpi5_pironman",
+            "boardMount": "insert",
             "dovetails": [
               "bottom"
             ]
@@ -4412,6 +4897,7 @@
           "file": "body-back-bottom-rpi5_pironman-bl.stl",
           "options": {
             "board": "rpi5_pironman",
+            "boardMount": "insert",
             "dovetails": [
               "bottom-left"
             ]
@@ -4428,6 +4914,7 @@
           "file": "body-back-bottom-rpi5_pironman-b-bl.stl",
           "options": {
             "board": "rpi5_pironman",
+            "boardMount": "insert",
             "dovetails": [
               "bottom",
               "bottom-left"
@@ -4445,6 +4932,7 @@
           "file": "body-back-bottom-rpi5_pironman-br.stl",
           "options": {
             "board": "rpi5_pironman",
+            "boardMount": "insert",
             "dovetails": [
               "bottom-right"
             ]
@@ -4461,6 +4949,7 @@
           "file": "body-back-bottom-rpi5_pironman-b-br.stl",
           "options": {
             "board": "rpi5_pironman",
+            "boardMount": "insert",
             "dovetails": [
               "bottom",
               "bottom-right"
@@ -4478,6 +4967,7 @@
           "file": "body-back-bottom-rpi5_pironman-bl-br.stl",
           "options": {
             "board": "rpi5_pironman",
+            "boardMount": "insert",
             "dovetails": [
               "bottom-left",
               "bottom-right"
@@ -4486,6 +4976,126 @@
           "bytes": 178484,
           "triangles": 3568,
           "variant": "Dovetails (match Back Face): bottom-left + bottom-right",
+          "excludeFromDownloadAll": true
+        },
+        {
+          "id": "back-bottom-pironman-pilot-none",
+          "part": "back-bottom",
+          "name": "Back Bottom",
+          "file": "body-back-bottom-rpi5_pironman-pilot-none.stl",
+          "options": {
+            "board": "rpi5_pironman",
+            "boardMount": "pilot",
+            "dovetails": []
+          },
+          "bytes": 174484,
+          "triangles": 3488,
+          "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): No dovetails",
+          "excludeFromDownloadAll": true
+        },
+        {
+          "id": "back-bottom-pironman-pilot-b",
+          "part": "back-bottom",
+          "name": "Back Bottom",
+          "file": "body-back-bottom-rpi5_pironman-pilot-b.stl",
+          "options": {
+            "board": "rpi5_pironman",
+            "boardMount": "pilot",
+            "dovetails": [
+              "bottom"
+            ]
+          },
+          "bytes": 175684,
+          "triangles": 3512,
+          "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): bottom",
+          "excludeFromDownloadAll": true
+        },
+        {
+          "id": "back-bottom-pironman-pilot-bl",
+          "part": "back-bottom",
+          "name": "Back Bottom",
+          "file": "body-back-bottom-rpi5_pironman-pilot-bl.stl",
+          "options": {
+            "board": "rpi5_pironman",
+            "boardMount": "pilot",
+            "dovetails": [
+              "bottom-left"
+            ]
+          },
+          "bytes": 176284,
+          "triangles": 3524,
+          "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): bottom-left",
+          "excludeFromDownloadAll": true
+        },
+        {
+          "id": "back-bottom-pironman-pilot-b-bl",
+          "part": "back-bottom",
+          "name": "Back Bottom",
+          "file": "body-back-bottom-rpi5_pironman-pilot-b-bl.stl",
+          "options": {
+            "board": "rpi5_pironman",
+            "boardMount": "pilot",
+            "dovetails": [
+              "bottom",
+              "bottom-left"
+            ]
+          },
+          "bytes": 177484,
+          "triangles": 3548,
+          "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): bottom + bottom-left",
+          "excludeFromDownloadAll": true
+        },
+        {
+          "id": "back-bottom-pironman-pilot-br",
+          "part": "back-bottom",
+          "name": "Back Bottom",
+          "file": "body-back-bottom-rpi5_pironman-pilot-br.stl",
+          "options": {
+            "board": "rpi5_pironman",
+            "boardMount": "pilot",
+            "dovetails": [
+              "bottom-right"
+            ]
+          },
+          "bytes": 176684,
+          "triangles": 3532,
+          "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): bottom-right",
+          "excludeFromDownloadAll": true
+        },
+        {
+          "id": "back-bottom-pironman-pilot-b-br",
+          "part": "back-bottom",
+          "name": "Back Bottom",
+          "file": "body-back-bottom-rpi5_pironman-pilot-b-br.stl",
+          "options": {
+            "board": "rpi5_pironman",
+            "boardMount": "pilot",
+            "dovetails": [
+              "bottom",
+              "bottom-right"
+            ]
+          },
+          "bytes": 177884,
+          "triangles": 3556,
+          "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): bottom + bottom-right",
+          "excludeFromDownloadAll": true
+        },
+        {
+          "id": "back-bottom-pironman-pilot-bl-br",
+          "part": "back-bottom",
+          "name": "Back Bottom",
+          "file": "body-back-bottom-rpi5_pironman-pilot-bl-br.stl",
+          "options": {
+            "board": "rpi5_pironman",
+            "boardMount": "pilot",
+            "dovetails": [
+              "bottom-left",
+              "bottom-right"
+            ]
+          },
+          "bytes": 178484,
+          "triangles": 3568,
+          "variant": "Board mount: pilot hole \u2014 Dovetails (match Back Face): bottom-left + bottom-right",
           "excludeFromDownloadAll": true
         },
         {

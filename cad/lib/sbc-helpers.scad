@@ -88,6 +88,26 @@ module sbcMountingHoles(model) {
 function sbcSupportTopZ(h, board_z, wt, standoff) =
   board_z + (len(h) > 2 ? h[2] : 0) - wt - standoff + OVERLAP;
 
+// The hole cut down into a support top, Z=0 at the top. One mask for both mounts, so the
+// back-bottom cannot cut one and the hardware list count the other. The pilot keeps the
+// insert pocket's depth and lead-in: same boss, same screw, no bottoming out.
+module boardMountHoleMask(mount = board_mount) {
+  assert(contains(board_mounts, mount),
+         str("boardMountHoleMask: unknown board_mount \"", mount,
+             "\" -- expected one of ", board_mounts));
+  if (mount == "insert") {
+    insert_hole_mask("M2.5");
+  } else {
+    depth = get_insert_spec("M2.5", "hole_depth");
+    lead_in = 0.4;
+    eps = 0.01;
+    translate([0, 0, -depth])
+      cylinder(d=board_mount_pilot_d, h=depth + eps, $fn=30);
+    translate([0, 0, -lead_in])
+      cylinder(d1=board_mount_pilot_d, d2=board_mount_pilot_d + 2 * lead_in, h=lead_in + eps, $fn=30);
+  }
+}
+
 // Rotate a hole [x, y, (z)] about Z. Used to express holes in the *world*
 // frame so canoes always run along Y no matter how the board is rotated.
 function _canoe_rotz(h, a) =
@@ -230,11 +250,11 @@ module sbcMountingSupports(
       }
     }
 
-    // --- insert pockets, carved after everything is unioned -----------------
+    // --- board-mount holes, carved after everything is unioned --------------
     for (h = holes) {
       ph = sbcSupportTopZ(h, board_z, wall_thickness, support_mandatory_standoff_height);
       translate([h[0], h[1], ph])
-      insert_hole_mask("M2.5");
+      boardMountHoleMask(board_mount);
     }
   }
 }

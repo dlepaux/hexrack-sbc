@@ -80,6 +80,18 @@ FEET_STYLES=(triangle triangle-closed pyramid x x-pads half-cell trunk)
 # shellcheck disable=SC2034
 DEFAULT_FEET_STYLE="${FEET_STYLES[0]}"
 
+# ============================================================================
+# BOARD MOUNTS
+# ============================================================================
+# What the board's screws hold in at the support tops: a heat-set insert pocket or a
+# pilot hole the screw threads itself into. Touches back-bottom alone. The first is the
+# default and keeps the un-suffixed body-back-bottom-<board>.stl; scripts/test-manifest.sh
+# asserts it against cad/config.scad.
+# shellcheck disable=SC2034
+BOARD_MOUNTS=(insert pilot)
+# shellcheck disable=SC2034
+DEFAULT_BOARD_MOUNT="${BOARD_MOUNTS[0]}"
+
 # The pattern that keeps the un-suffixed filename, so body-face.stl and
 # body-back-face-<board>.stl keep meaning what they meant before this axis existed, and
 # old links stay alive.

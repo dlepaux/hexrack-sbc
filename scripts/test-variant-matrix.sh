@@ -103,6 +103,10 @@ assert_eq "$(cad_list dust_supports)" "$(sh_list "${DUST_SUPPORTS[@]}")" \
           "DUST_SUPPORTS matches cad/config.scad's dust_supports"
 assert_eq "none" "$DEFAULT_DUST_SUPPORT" \
           "the plain ring keeps the un-suffixed body-dust.stl"
+assert_eq "$(cad_list board_mounts)" "$(sh_list "${BOARD_MOUNTS[@]}")" \
+          "BOARD_MOUNTS matches cad/config.scad's board_mounts"
+assert_eq "insert" "$DEFAULT_BOARD_MOUNT" \
+          "the insert pocket keeps the un-suffixed body-back-bottom-<board>.stl"
 
 # --- Back-face fallback -------------------------------------------------------
 # The back panel is 3mm (no gyroid period fits) and downstream of the fan (no reason to
