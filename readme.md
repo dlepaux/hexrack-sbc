@@ -62,6 +62,7 @@ Per unit, as counted from the CAD's hole patterns by `cad/hardware-export.scad`:
 - **M4×50 + M4 nut**: ×2, joining the front sections to the back
 - **M3×10**: ×2, back panel
 - **M2.5 heat-set inserts + M2.5 screws**: ×4 for Rock 5B+, ×7 for Pi 5 + Pironman 5 Max
+- **M2.5 male-female standoffs**: 15mm ×4 for Rock 5B+, 6mm ×7 for Pi 5 + Pironman 5 Max
 - **SMA antenna post + nut**: ×2, only on units with WiFi antennas
 - **Filament**: PLA, PETG (preferred)
 
