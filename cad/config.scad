@@ -453,15 +453,20 @@ support_layers = 20;                    // Layers for smooth taper
 //              keeps meaning the part it always was). Strongest, but pressing four to
 //              seven inserts square into small bosses is slow and easy to botch.
 //   "pilot"  - A plain hole the standoff's male end cuts its own thread in, as
-//              pi5-runners does. Drawn 5% under the nominal 2.5mm so the cut thread
-//              grips; the board is mounted once, so the weaker printed thread is enough.
+//              pi5-runners does; the board is mounted once, so a printed thread is enough.
+//              Sized off the thread's ROOT, not its nominal 2.5mm: M2.5x0.45 has a ~1.95mm
+//              root and a 2.05mm tap drill. 2.375 (5% under nominal) left ~0.06mm of
+//              thread per side, a clearance hole in all but name. 2.1 is the tap drill
+//              plus a little for PETG, which spreads rather than cuts. Tune it here if a
+//              print strips (narrower) or splits the boss (wider).
 // The pilot hole is as deep as the insert pocket, so the bosses need no extra height and
 // anything that threads into an insert threads into the pilot without bottoming out.
 board_mounts = ["insert", "pilot"];
 board_mount  = "insert";
-board_mount_thread       = 2.5;    // M2.5
-board_mount_pilot_factor = 0.95;   // of the nominal thread diameter
-board_mount_pilot_d      = board_mount_thread * board_mount_pilot_factor;   // 2.375
+board_mount_pilot_d = 2.1;
+assert(board_mount_pilot_d > 1.95 && board_mount_pilot_d < 2.5,
+       str("board_mount_pilot_d ", board_mount_pilot_d,
+           " must sit between the M2.5 root (1.95) and nominal (2.5), or nothing threads"));
 
 // ============================================================================
 // Dovetails

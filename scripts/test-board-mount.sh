@@ -10,8 +10,8 @@
 # preview, and the screw spins in a 4mm hole.
 #
 # Checks:
-#   1. Each mask's diameter below the lead-in and its depth: pilot 5% under M2.5, both
-#      as deep as the insert pocket.
+#   1. Each mask's diameter below the lead-in and its depth: pilot at the M2.5 tap drill
+#      plus a little for PETG (2.1mm), both as deep as the insert pocket.
 #   2. Per board, the pilot back-bottom renders as one body with no non-manifold edge
 #      the insert part lacks, and outweighs the insert part by exactly holes x (pocket - pilot) volume.
 #      Exact, so a single hole still cut as a pocket fails it.
@@ -84,7 +84,7 @@ EOF
 for mount in insert pilot; do
     case "$mount" in
         insert) want_d=4.0 ;;     # Ruthex RX-M2.5x5.7 hole, cad/lib/theaded-inserts.scad
-        pilot)  want_d=2.375 ;;   # 2.5 x 0.95
+        pilot)  want_d=2.1 ;;     # M2.5 tap drill 2.05, plus a little for PETG
     esac
     render "$WORK/$mount-full.stl"  "$WORK/mask.scad" -D "board_mount=\"$mount\"" -D 'section="full"'
     render "$WORK/$mount-shaft.stl" "$WORK/mask.scad" -D "board_mount=\"$mount\"" -D 'section="shaft"'
