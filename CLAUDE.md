@@ -2,6 +2,10 @@
 
 Modular 3D-printable honeycomb rack for cooling and mounting SBCs with a 92mm Noctua fan. Designed in OpenSCAD with a React + Three.js website for STL preview and download.
 
+## Board
+
+Work is tracked on Kaneo board `HR`, homelab instance (`kaneo.lepaux.com`, MCP server `kaneo`); its columns are in the project description.
+
 ## Supported Boards
 
 - Rock 5B+
