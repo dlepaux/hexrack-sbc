@@ -24,6 +24,9 @@ jobs:
         with:
           submodules: recursive
 
+      - name: No file memories
+        run: bash .claude/memory-check.sh
+
       - name: Test variant matrix
         run: |
           chmod +x scripts/test-variant-matrix.sh
